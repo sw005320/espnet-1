@@ -39,7 +39,8 @@ class MultiConvolutionalSpatialGatingUnit(torch.nn.Module):
         no_kernels = len(kernel_sizes)
 
         assert n_channels % no_kernels == 0, (
-            f"{n_channels} input channels cannot be divided between {no_kernels} kernels"
+            f"{n_channels} input channels cannot be divided "
+            f"between {no_kernels} kernels"
         )
 
         self.arch_type = arch_type
