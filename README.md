@@ -85,7 +85,7 @@ pip install git+https://github.com/espnet/espnet  # latest master
 Each badge is its workflow's aggregate status on `master`, where the full grid runs. Coverage is not uniform — some suites run on one pytorch only, and a pull request runs less than `master` does. [What each column covers](CONTRIBUTING.md#53-what-runs-on-a-pull-request).
 
 [![pre-commit.ci](https://results.pre-commit.ci/badge/github/espnet/espnet/master.svg)](https://results.pre-commit.ci/latest/github/espnet/espnet/master)
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+[![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-261230.svg)](https://github.com/astral-sh/ruff)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Mergify](https://img.shields.io/endpoint.svg?url=https://api.mergify.com/v1/badges/espnet/espnet&style=flat)](https://mergify.com)
 

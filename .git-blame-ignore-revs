@@ -1,0 +1,8 @@
+# Commits that only reformat. Ignore them when reading blame:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+# GitHub reads this file by itself.
+
+# Format the tree with ruff format
+5f241e64e54241cd82e77967701f9fae35535d92
+# Format the Python blocks inside Markdown
+fdc0c728ae65c8fccde74d590f2dee469a11949a

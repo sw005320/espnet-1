@@ -28,3 +28,9 @@ python3 -m ruff check --output-format full \
 
 # Check ESPnet's own tools without scanning installed dependencies.
 python3 -m ruff check --output-format full tools/check_install.py tools/test_soundfile.py
+
+# The formatter, with the same exclusions as the lint pass above. A diff here
+# means a commit landed without the pre-commit hook having run.
+python3 -m ruff format --check --diff \
+    --extend-exclude tools,test_utils/bats-core,test_utils/bats-support,test_utils/bats-assert \
+    .

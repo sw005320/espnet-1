@@ -329,7 +329,6 @@ mcp = [
 ]
 
 dev = [
-  "black",
   "pre-commit",
   "pytest>=7.0.0,<8.4.0",
   "pytest-cov>=2.7.1",
@@ -344,7 +343,6 @@ test = [
   "pytest-pythonpath>=0.7.3",
   "pytest-cov>=2.7.1",
   "jsondiff>=2.0.0",
-  "black",
   "h5py>=2.10.0",
   "gradio",
   "playwright",
@@ -398,7 +396,7 @@ line-length = 88
 
 [tool.ruff.lint]
 # Rules are added a group at a time, after the tree passes them.
-#   E, W: pycodestyle. E203 and E231 conflict with black's formatting.
+#   E, W: pycodestyle. E203 and E231 conflict with the formatter.
 #   F: pyflakes, including undefined names in __all__ (F822)
 #   I: isort import sorting, replacing the standalone isort hook.
 #   PLE: pylint errors, including non-string items in __all__ (PLE0604)
@@ -452,3 +450,12 @@ ignore = ["E203", "E231", "E741"]
 ]
 # OmegaConf/Hydra ${var} interpolations look like unprefixed {var} f-strings.
 "{espnet3,egs3,test/egs3,test/espnet3}/**" = ["RUF027"]
+
+[tool.ruff.format]
+# The formatter, replacing black. Its defaults are black's, so these are
+# written out only because they are the ones worth being explicit about.
+quote-style = "double"
+indent-style = "space"
+# Everything in the tree is LF (#6668); "auto" would preserve CRLF wherever it
+# crept back in.
+line-ending = "lf"
