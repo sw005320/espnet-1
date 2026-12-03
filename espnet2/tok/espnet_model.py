@@ -45,7 +45,7 @@ class ESPnetGANSpeechTokenizerModel(AbsGANESPnetModel):
         super().__init__()
         if not 0.0 <= reconstruction_weight <= 1.0:
             raise ValueError(
-                "reconstruction_weight must be in [0, 1]: " f"{reconstruction_weight}"
+                f"reconstruction_weight must be in [0, 1]: {reconstruction_weight}"
             )
 
         self.tokenizer = tokenizer

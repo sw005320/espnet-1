@@ -128,12 +128,12 @@ def lid_parse(ref_path, hyp_path):
     ref_lid_info = read_lid(ref_path)
     hyp_lid_info = read_lid(hyp_path)
     for utt_id, hyp_isos in hyp_lid_info.items():
-        assert (
-            utt_id in ref_lid_info
-        ), f"Can not find groundtruth of utterance ({utt_id}) in {ref_path}."
-        assert (
-            len(ref_lid_info[utt_id]) == 1
-        ), f"Utternace ({utt_id}) should have exactly one LID in {ref_path}."
+        assert utt_id in ref_lid_info, (
+            f"Can not find groundtruth of utterance ({utt_id}) in {ref_path}."
+        )
+        assert len(ref_lid_info[utt_id]) == 1, (
+            f"Utternace ({utt_id}) should have exactly one LID in {ref_path}."
+        )
         if len(hyp_isos) == 0:
             hyp_isos.append("[UNK]")
         ref_iso = ref_lid_info[utt_id][0]

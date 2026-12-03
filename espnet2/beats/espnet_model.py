@@ -36,9 +36,9 @@ class BeatsPretrainModel(AbsESPnetModel):
     ):
         super().__init__()
         self.ignore_id = ignore_id
-        assert (
-            encoder.is_pretraining
-        ), "Set the encoder to pretraining mode with is_pretraining=True."
+        assert encoder.is_pretraining, (
+            "Set the encoder to pretraining mode with is_pretraining=True."
+        )
         self.encoder = encoder
         self.decoder = decoder
         self.n_targets = getattr(
@@ -244,7 +244,6 @@ class BeatsPretrainModel(AbsESPnetModel):
 
 
 class BeatsTokenizerPretrainModel(AbsESPnetModel):
-
     @typechecked
     def __init__(
         self,
@@ -259,12 +258,12 @@ class BeatsTokenizerPretrainModel(AbsESPnetModel):
         self.teacher = teacher  # BEATs audio encoder
         self.waveform_input = waveform_input
         self.teacher.eval()
-        assert (
-            not self.teacher.is_pretraining
-        ), "Teacher should not be in pretraining mode."
-        assert (
-            not self.encoder.is_pretraining
-        ), "Tokenizer should not be in encoder pretraining mode."
+        assert not self.teacher.is_pretraining, (
+            "Teacher should not be in pretraining mode."
+        )
+        assert not self.encoder.is_pretraining, (
+            "Tokenizer should not be in encoder pretraining mode."
+        )
         logger.info(
             f"Initialized BeatsTokenizerPretrainModel with"
             f"encoder={encoder}, decoder={decoder}, teacher={teacher}, "

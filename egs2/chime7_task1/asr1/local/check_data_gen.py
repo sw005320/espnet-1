@@ -59,7 +59,7 @@ if __name__ == "__main__":
         type=int,
         default=0,
         dest="has_eval",
-        help="Whether to check also " "for evaluation (released later).",
+        help="Whether to check also for evaluation (released later).",
     )
     parser.add_argument(
         "-i,--input_json",

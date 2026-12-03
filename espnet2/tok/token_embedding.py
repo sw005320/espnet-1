@@ -52,8 +52,7 @@ class TokenEmbedding(AbsFrontend):
             raise ValueError(f"embed_dim must be positive: {embed_dim}")
         if not 0.0 <= positional_dropout_rate <= 1.0:
             raise ValueError(
-                "positional_dropout_rate must be in [0, 1]: "
-                f"{positional_dropout_rate}"
+                f"positional_dropout_rate must be in [0, 1]: {positional_dropout_rate}"
             )
         self.input_size = input_size
         self.embed_dim = embed_dim

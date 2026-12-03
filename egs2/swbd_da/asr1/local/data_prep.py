@@ -165,7 +165,7 @@ for subset in ["train", "valid", "test"]:
                     [
                         f'"| sox {sph[dialogue_id]} -r 16k -t wav'
                         + " -c 1 -b 16 -e signed - "
-                        + f'trim {dial_acts[c]["start"]} {dial_acts[c]["dur"]}'
+                        + f"trim {dial_acts[c]['start']} {dial_acts[c]['dur']}"
                         + f' remix {dial_acts[c]["channel"]}"'
                         for c in context
                     ]

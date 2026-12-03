@@ -14,14 +14,18 @@ def process_trials(input_file, output_file, trial_type):
                 label = (
                     "1"
                     if scenario == "bonafide target"
-                    else "0" if scenario == "bonafide nontarget" else None
+                    else "0"
+                    if scenario == "bonafide nontarget"
+                    else None
                 )
             else:
                 match_scenario = f"{trial_type} spoof"
                 label = (
                     "1"
                     if scenario == "bonafide target"
-                    else "0" if scenario == match_scenario else None
+                    else "0"
+                    if scenario == match_scenario
+                    else None
                 )
 
             if label is not None:

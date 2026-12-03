@@ -37,6 +37,6 @@ def test_score(vocab_size, encoder_output_size, pooling, dropout):
 @pytest.mark.parametrize("dropout", [0.1, 0.0])
 def test_output_size(vocab_size, encoder_output_size, pooling, dropout):
     decoder = LinearDecoder(vocab_size, encoder_output_size, pooling, dropout)
-    assert (
-        decoder.output_size() == vocab_size
-    ), "Decoder output size must match vocab size."
+    assert decoder.output_size() == vocab_size, (
+        "Decoder output size must match vocab size."
+    )

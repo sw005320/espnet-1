@@ -1016,9 +1016,7 @@ class SSKernelNPLR(OptimModule):
             def contract_fn(p, x, y):
                 return contract(
                     "r h n, r h m, ... h m -> ... h n", _conj(p), _conj(x), _conj(y)
-                )[
-                    ..., : self.N
-                ]  # inner outer product
+                )[..., : self.N]  # inner outer product
 
         else:
             assert state.size(-1) == 2 * self.N
@@ -1758,9 +1756,9 @@ class S4(nn.Module):
 
         # Compute state update
         if state is not None:
-            assert (
-                not self.bidirectional
-            ), "Bidirectional not supported with state forwarding"
+            assert not self.bidirectional, (
+                "Bidirectional not supported with state forwarding"
+            )
             y = y + k_state  #
             next_state = self.kernel.forward_state(u, state)
         else:

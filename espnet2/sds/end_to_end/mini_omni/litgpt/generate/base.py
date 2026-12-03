@@ -634,7 +634,6 @@ def generate_TA(
     input_pos = torch.tensor([T], device=device)
     text_end = False
     for _ in tqdm(range(2, max_returned_tokens - T + 1)):
-
         model_input_ids = []
         for i in range(7):
             model_input_ids.append(
@@ -717,7 +716,6 @@ def generate_AA(
 
     text_end = False
     for _ in tqdm(range(2, max_returned_tokens - T + 1)):
-
         model_input_ids = []
         for i in range(7):
             model_input_ids.append(

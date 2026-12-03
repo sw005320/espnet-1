@@ -57,10 +57,10 @@ def is_scipy_wav_style(value):
 
 def assert_scipy_wav_style(value):
     """Assert if value is in scipy wav style."""
-    assert is_scipy_wav_style(
-        value
-    ), "Must be Tuple[int, numpy.ndarray], but got {}".format(
-        type(value)
-        if not isinstance(value, Sequence)
-        else "{}[{}]".format(type(value), ", ".join(str(type(v)) for v in value))
+    assert is_scipy_wav_style(value), (
+        "Must be Tuple[int, numpy.ndarray], but got {}".format(
+            type(value)
+            if not isinstance(value, Sequence)
+            else "{}[{}]".format(type(value), ", ".join(str(type(v)) for v in value))
+        )
     )

@@ -229,7 +229,6 @@ def score(pred_file, target_file, train_lang2utt, results_file):
 
 
 if __name__ == "__main__":
-
     parser = argparse.ArgumentParser(description="Calculate accuracy of predictions.")
     parser.add_argument("--pred_lids", required=True, help="Path to the predict lids.")
     parser.add_argument(

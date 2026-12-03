@@ -209,8 +209,7 @@ class GPT(nn.Module):
                 xa.append(
                     x_ori[
                         ...,
-                        text_vocab_size
-                        + audio_vocab_size * i : text_vocab_size
+                        text_vocab_size + audio_vocab_size * i : text_vocab_size
                         + audio_vocab_size * (i + 1),
                     ]
                 )
@@ -268,7 +267,6 @@ class GPT(nn.Module):
 
 
 class Block(nn.Module):
-
     def __init__(self, config: Config) -> None:
         super().__init__()
         if not config.parallel_residual and config.shared_attention_norm:

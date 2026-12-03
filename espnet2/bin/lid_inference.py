@@ -66,8 +66,7 @@ def extract_embed_lid(args):
             _rank = ""
         else:
             _rank = (
-                f":{distributed_option.dist_rank}/"
-                f"{distributed_option.dist_world_size}"
+                f":{distributed_option.dist_rank}/{distributed_option.dist_world_size}"
             )
 
         logging.basicConfig(
@@ -213,7 +212,6 @@ def extract_embed_lid(args):
             )
             torch.distributed.barrier()  # sync all processes
         if not distributed_option.distributed or distributed_option.dist_rank == 0:
-
             # Combine dictionaries into one
             if args.extract_embd and args.save_embd_per_utt:
                 npzs = glob(f"{args.output_dir}/embeddings*.npz")
@@ -557,8 +555,7 @@ def gen_tsne_plot(
                 )
             else:
                 logging.warning(
-                    "Missing adjustText, "
-                    "skipping adjusting text labels in t-SNE plot."
+                    "Missing adjustText, skipping adjusting text labels in t-SNE plot."
                 )
 
         plt.title("t-SNE Visualization of Language Embeddings")

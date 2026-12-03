@@ -20,9 +20,9 @@ pytest.importorskip("transformers")
 
 def test_transformers_availability_false():
     if not is_s3prl_available:
-        assert (
-            HoulsbyTransformerSentenceEncoderLayer is None
-        ), HoulsbyTransformerSentenceEncoderLayer
+        assert HoulsbyTransformerSentenceEncoderLayer is None, (
+            HoulsbyTransformerSentenceEncoderLayer
+        )
 
 
 def test_Houlsby_Adapter_init():

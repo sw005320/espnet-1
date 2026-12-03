@@ -56,9 +56,9 @@ def create_houlsby_adapter(
             "Error: S3PRL is not properly installed."
             "Please install S3PRL: cd ${MAIN_ROOT}/tools && make s3prl.done"
         )
-    assert hasattr(model, "frontend") and isinstance(
-        model.frontend, S3prlFrontend
-    ), "Only support S3PRL frontend now !!"
+    assert hasattr(model, "frontend") and isinstance(model.frontend, S3prlFrontend), (
+        "Only support S3PRL frontend now !!"
+    )
 
     is_traget_layer_exists = False
     key_list = [key for key, _ in model.named_modules()]
@@ -67,7 +67,6 @@ def create_houlsby_adapter(
         target_layers = list(range(num_layers))
 
     for layer_idx in target_layers:
-
         key = f"frontend.upstream.upstream.model.encoder.layers.{layer_idx}"
         if key not in key_list:
             continue
@@ -160,7 +159,6 @@ def create_new_houlsby_module(target_module: torch.nn.Module, bottleneck: int):
     TransformerSentenceEncoderLayer
     """
     if isinstance(target_module, Wav2Vec2EncoderLayerStableLayerNorm):
-
         input_size = target_module.layer_norm.normalized_shape[0]
         target_module.bottleneck = bottleneck
         target_module.adapter_layer = Houlsby_Adapter(
@@ -169,7 +167,6 @@ def create_new_houlsby_module(target_module: torch.nn.Module, bottleneck: int):
         adapter_added_layer = target_module
 
     elif isinstance(target_module, TransformerSentenceEncoderLayer):
-
         if HoulsbyTransformerSentenceEncoderLayer is None:
             raise ImportError(
                 "Error: S3PRL is not properly installed."

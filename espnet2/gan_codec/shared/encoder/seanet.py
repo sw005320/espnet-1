@@ -276,9 +276,9 @@ class SEANetResnetBlock(nn.Module):
         true_skip: bool = True,
     ):
         super().__init__()
-        assert len(kernel_sizes) == len(
-            dilations
-        ), "Number of kernel sizes should match number of dilations"
+        assert len(kernel_sizes) == len(dilations), (
+            "Number of kernel sizes should match number of dilations"
+        )
 
         if activation == "Snake":
             act = Snake1d

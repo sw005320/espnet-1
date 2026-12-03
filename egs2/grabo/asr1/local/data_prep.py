@@ -84,7 +84,7 @@ for spk in speaker_list:
                 wav_abspath = os.path.abspath(
                     os.path.join(args.data_path, spk, "spchdatadir", cmd, wav)
                 )
-                wav_id = f'{spk}_{cmd}_{wav.rstrip(".wav")}'
+                wav_id = f"{spk}_{cmd}_{wav.rstrip('.wav')}"
                 task_str = frametotask(
                     os.path.join(
                         args.data_path,
@@ -112,7 +112,7 @@ for n in ["train", "dev", "test"]:
         for sample in sample_list:
             text_f.write(sample["wav_id"] + " " + sample["task_str"] + "\n")
             downsampled_wav = (
-                f'{args.sox_path} {sample["wav_abspath"]} -t wav -r 16k -c 1 - |'
+                f"{args.sox_path} {sample['wav_abspath']} -t wav -r 16k -c 1 - |"
             )
             wav_scp_f.write(sample["wav_id"] + " " + downsampled_wav + "\n")
             utt2spk_f.write(sample["wav_id"] + " " + sample["wav_id"] + "\n")

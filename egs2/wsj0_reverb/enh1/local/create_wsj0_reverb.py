@@ -44,9 +44,9 @@ if __name__ == "__main__":
     def obtain_clean_file(speech_list, i_sample, sample_rate=16000):
         speech, speech_sr = sf.read(speech_list[i_sample])
         speech_basename = os.path.basename(speech_list[i_sample])
-        assert (
-            speech_sr == sample_rate
-        ), f"wrong speech sampling rate here: expected {sample_rate} got {speech_sr}"
+        assert speech_sr == sample_rate, (
+            f"wrong speech sampling rate here: expected {sample_rate} got {speech_sr}"
+        )
         return speech.squeeze(), speech_sr, speech_basename[:-4]
 
     splits = ["valid", "train", "test"]

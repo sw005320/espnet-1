@@ -101,9 +101,9 @@ class FoldedBatchSampler(AbsSampler):
 
             if not self.drop_last:
                 # Bug check
-                assert sum(batch_sizes) == len(
-                    category_keys
-                ), f"{sum(batch_sizes)} != {len(category_keys)}"
+                assert sum(batch_sizes) == len(category_keys), (
+                    f"{sum(batch_sizes)} != {len(category_keys)}"
+                )
 
             # Set mini-batch
             cur_batch_list = []

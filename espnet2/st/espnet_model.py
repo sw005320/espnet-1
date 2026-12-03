@@ -113,8 +113,9 @@ class ESPnetSTModel(AbsESPnetModel):
             self.decoder = decoder
         elif decoder is not None:
             logging.warning(
-                "Not using decoder because "
-                "st_mtlalpha is set as {} (== 1.00)".format(st_mtlalpha),
+                "Not using decoder because st_mtlalpha is set as {} (== 1.00)".format(
+                    st_mtlalpha
+                ),
             )
         self.md_encoder = md_encoder
 
@@ -153,9 +154,9 @@ class ESPnetSTModel(AbsESPnetModel):
 
         # submodule for ASR task
         if self.asr_weight > 0:
-            assert (
-                src_token_list is not None
-            ), "Missing src_token_list, cannot add asr module to st model"
+            assert src_token_list is not None, (
+                "Missing src_token_list, cannot add asr module to st model"
+            )
             if self.mtlalpha > 0.0:
                 self.ctc = ctc
             if self.mtlalpha < 1.0:
@@ -187,9 +188,9 @@ class ESPnetSTModel(AbsESPnetModel):
 
         # ASR error calculator
         if self.asr_weight > 0 and (report_cer or report_wer):
-            assert (
-                src_token_list is not None
-            ), "Missing src_token_list, cannot add asr module to st model"
+            assert src_token_list is not None, (
+                "Missing src_token_list, cannot add asr module to st model"
+            )
             self.asr_error_calculator = ASRErrorCalculator(
                 src_token_list, sym_space, sym_blank, report_cer, report_wer
             )

@@ -155,9 +155,9 @@ def _run_smoke_check(session: InferenceModel, sample: dict[str, Any]) -> str:
     # This is the native Speech2Text result, independently of runner formatting.
     expected = [session.model(speech=item["speech"][1])[0][0] or "" for item in samples]
     assert expected[0].strip(), "The speech fixture must produce nonempty text"
-    assert (
-        result["text"] == expected[0]
-    ), f"session: {result['text']!r} != Speech2Text: {expected[0]!r}"
+    assert result["text"] == expected[0], (
+        f"session: {result['text']!r} != Speech2Text: {expected[0]!r}"
+    )
     demo = DemoSession(
         Path("."),
         OmegaConf.create(
@@ -182,13 +182,13 @@ def _run_smoke_check(session: InferenceModel, sample: dict[str, Any]) -> str:
                 "session": session(item)["text"],
                 "Speech2Text": expected[index],
             }
-            assert (
-                len(set(texts.values())) == 1
-            ), f"decodes of sample {index} differ in batch order {order}: {texts}"
+            assert len(set(texts.values())) == 1, (
+                f"decodes of sample {index} differ in batch order {order}: {texts}"
+            )
             demo_text = callback(item["speech"])
-            assert (
-                demo_text == expected[index]
-            ), f"demo callback: {demo_text!r} != Speech2Text: {expected[index]!r}"
+            assert demo_text == expected[index], (
+                f"demo callback: {demo_text!r} != Speech2Text: {expected[index]!r}"
+            )
     assert session.forward_batch([]) == []
     # Validation failures must leave the loaded session usable.
     for invalid in (None, (rate, np.array([np.nan], dtype=np.float32))):
@@ -199,9 +199,9 @@ def _run_smoke_check(session: InferenceModel, sample: dict[str, Any]) -> str:
         else:
             raise AssertionError("Invalid audio unexpectedly reached inference")
         after = session(sample)["text"]
-        assert (
-            after == expected[0]
-        ), f"after invalid input {invalid!r}: {after!r} != {expected[0]!r}"
+        assert after == expected[0], (
+            f"after invalid input {invalid!r}: {after!r} != {expected[0]!r}"
+        )
     return expected[0]
 
 

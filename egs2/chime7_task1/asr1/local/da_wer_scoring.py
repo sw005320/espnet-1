@@ -556,8 +556,7 @@ if __name__ == "__main__":
         type=str,
         metavar="STR",
         dest="output_folder",
-        help="Path for the output folder where we dump all logs "
-        "and useful statistics.",
+        help="Path for the output folder where we dump all logs and useful statistics.",
     )
 
     parser.add_argument(
@@ -643,15 +642,15 @@ if __name__ == "__main__":
             )
         )
         uem = os.path.join(args.dasr_root, scenario, "uem", args.partition, "all.uem")
-        assert (
-            len(reference_json) > 0
-        ), "Reference JSONS not found, is the path {} correct ?".format(
-            os.path.join(
-                args.dasr_root,
-                scenario,
-                "transcriptions_scoring",
-                args.partition,
-                "*.json",
+        assert len(reference_json) > 0, (
+            "Reference JSONS not found, is the path {} correct ?".format(
+                os.path.join(
+                    args.dasr_root,
+                    scenario,
+                    "transcriptions_scoring",
+                    args.partition,
+                    "*.json",
+                )
             )
         )
         scenario_stats, all_sess_stats, all_spk_stats = score(

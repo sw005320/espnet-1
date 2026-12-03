@@ -175,9 +175,9 @@ class LearnableFourierPosEnc(torch.nn.Module):
         if self.gamma is None:
             self.gamma = self.d_model // 2
 
-        assert (
-            d_model % 2 == 0
-        ), "d_model should be divisible by two in order to use this layer."
+        assert d_model % 2 == 0, (
+            "d_model should be divisible by two in order to use this layer."
+        )
         self.w_r = torch.nn.Parameter(torch.empty(1, d_model // 2))
         self._reset()  # init the weights
 

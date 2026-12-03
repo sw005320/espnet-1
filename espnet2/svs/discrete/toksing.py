@@ -919,9 +919,7 @@ class TokSing(AbsSVS):
         else:
             # modifiy mod part of groundtruth
             if self.reduction_factor > 1:
-                assert feats_lengths.ge(
-                    self.reduction_factor
-                ).all(), (
+                assert feats_lengths.ge(self.reduction_factor).all(), (
                     "Output length must be greater than or equal to reduction factor."
                 )
                 olens = feats_lengths.new(

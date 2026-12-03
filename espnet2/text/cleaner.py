@@ -74,7 +74,7 @@ class TextCleaner:
             elif t == "vietnamese":
                 if vietnamese_cleaners is None:
                     raise RuntimeError(
-                        "Please install underthesea" "by `pip install underthesea`"
+                        "Please install undertheseaby `pip install underthesea`"
                     )
                 text = vietnamese_cleaners.vietnamese_cleaner(text)
             elif t == "korean_cleaner":

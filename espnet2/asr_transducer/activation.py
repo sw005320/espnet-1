@@ -166,8 +166,8 @@ class Smish(torch.nn.Module):
         self.alpha = alpha if alpha > 0 else 1
         self.beta = beta if beta > 0 else 1
 
-        self.smish = lambda x: (self.alpha * x) * self.tanh(
-            torch.log(1 + torch.sigmoid((self.beta * x)))
+        self.smish = lambda x: (
+            (self.alpha * x) * self.tanh(torch.log(1 + torch.sigmoid((self.beta * x))))
         )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:

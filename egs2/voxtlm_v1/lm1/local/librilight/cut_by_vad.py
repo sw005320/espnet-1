@@ -107,7 +107,7 @@ def cut(input_dir, output_dir, target_len_sec=30, n_process=32, out_extension=".
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Cut a dataset in small " "sequences using VAD files"
+        description="Cut a dataset in small sequences using VAD files"
     )
     parser.add_argument(
         "--input_dir",
@@ -128,7 +128,7 @@ def parse_args():
         "--target_len_sec",
         type=int,
         default=60,
-        help="Target time, in seconds of each output sequence" "(default is 60)",
+        help="Target time, in seconds of each output sequence(default is 60)",
     )
     parser.add_argument(
         "--n_workers", type=int, default=32, help="Number of parallel worker processes"

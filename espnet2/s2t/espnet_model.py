@@ -86,9 +86,9 @@ class ESPnetS2TModel(AbsESPnetModel):
         self.error_calculator = None
 
         if ctc_weight < 1.0:
-            assert (
-                decoder is not None
-            ), "decoder should not be None when attention is used"
+            assert decoder is not None, (
+                "decoder should not be None when attention is used"
+            )
         else:
             decoder = None
             logging.warning("Set decoder to none as ctc_weight==1.0")
@@ -117,9 +117,9 @@ class ESPnetS2TModel(AbsESPnetModel):
         self.is_encoder_whisper = "Whisper" in type(self.encoder).__name__
 
         if self.is_encoder_whisper:
-            assert (
-                self.frontend is None
-            ), "frontend should be None when using full Whisper model"
+            assert self.frontend is None, (
+                "frontend should be None when using full Whisper model"
+            )
 
     def forced_align(self, speech, speech_lengths, text, text_lengths):
         """Calculate frame-wise alignment from CTC probabilities.
@@ -136,9 +136,9 @@ class ESPnetS2TModel(AbsESPnetModel):
                 - Log probability scores of the labels for each time
                 step.
         """
-        assert (
-            self.ctc is not None
-        ), "CTC is not used in this model. Cannot compute forced alignment."
+        assert self.ctc is not None, (
+            "CTC is not used in this model. Cannot compute forced alignment."
+        )
         assert text_lengths.dim() == 1, text_lengths.shape
         # Check that batch_size is unified
         assert (

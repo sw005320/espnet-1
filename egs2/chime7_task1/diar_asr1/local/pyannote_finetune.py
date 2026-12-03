@@ -163,7 +163,7 @@ if __name__ == "__main__":
         type=str,
         required=False,
         default="./exp/pyannote_diarization_finetuned",
-        help="Folder where to save the results and " "logs for the fine-tuning.",
+        help="Folder where to save the results and logs for the fine-tuning.",
         metavar="STR",
         dest="exp_folder",
     )

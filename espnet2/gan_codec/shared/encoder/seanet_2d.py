@@ -234,9 +234,9 @@ class SEANetResnetBlock2d(nn.Module):
         conv_group_ratio: int = -1,
     ):
         super().__init__()
-        assert len(kernel_sizes) == len(
-            dilations
-        ), "Number of kernel sizes should match number of dilations"
+        assert len(kernel_sizes) == len(dilations), (
+            "Number of kernel sizes should match number of dilations"
+        )
         # act = getattr(nn, activation)
         hidden = dim // compress
         block = []

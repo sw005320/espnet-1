@@ -28,7 +28,6 @@ def main(args):
         open(os.path.join(args.out, "trial2.scp"), "w") as f2,
         open(os.path.join(args.out, "trial_label"), "w") as flabel,
     ):
-
         for enroll_id, test_id, str_label in trials:
             test_id = test_id.split("/")[-1].split(".")[0]
             joint_key = f"{enroll_id}*{test_id}"
@@ -76,7 +75,6 @@ def main_sep(args):
         open(os.path.join(args.out, "trial2.scp"), "w") as f2,
         open(os.path.join(args.out, "trial_label"), "w") as flabel,
     ):
-
         for enroll_id, test_id, str_label in trials:
             enrolls = enroll_map[enroll_id.split("-")[0]]
             for enroll in enrolls:

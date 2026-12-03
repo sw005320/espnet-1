@@ -35,9 +35,9 @@ def test_override_beats_config():
         input_size=1,
         beats_config=beats_config,
     )
-    assert (
-        len(beats_model.encoder.layers) == 2
-    ), f"Number of layers should be 2. It is {len(beats_model.encoder.layers)}"
+    assert len(beats_model.encoder.layers) == 2, (
+        f"Number of layers should be 2. It is {len(beats_model.encoder.layers)}"
+    )
 
 
 def test_beats_checkpoint_requires_explicit_opt_in(tmp_path, monkeypatch):
@@ -86,23 +86,23 @@ def test_forward_pass_beats_encoder(
     output_rep, output_len, _ = beats_model(x, x_lens)
 
     # Check output representation
-    assert (
-        output_rep.size(0) == 2
-    ), f"Representation batch size should be 2. It is {output_rep.size(0)}"
+    assert output_rep.size(0) == 2, (
+        f"Representation batch size should be 2. It is {output_rep.size(0)}"
+    )
     correct_length = 47 if downsampling_rate == 2 else 96
-    assert (
-        output_rep.size(1) == correct_length
-    ), f"Representation length should be {correct_length}. It is {output_rep.size(1)}"
+    assert output_rep.size(1) == correct_length, (
+        f"Representation length should be {correct_length}. It is {output_rep.size(1)}"
+    )
     assert output_rep.size(2) == 768, "Output dim should be 768"
 
     # Check output length
-    assert (
-        output_len.size(0) == 2
-    ), f"Output length batch size should be 2. It is {output_len.size(0)}"
+    assert output_len.size(0) == 2, (
+        f"Output length batch size should be 2. It is {output_len.size(0)}"
+    )
     correct_length = (24, 47) if downsampling_rate == 2 else (48, 96)
-    assert (
-        tuple(output_len.tolist()) == correct_length
-    ), f"Output length vector should be {correct_length}. It is {output_len}"
+    assert tuple(output_len.tolist()) == correct_length, (
+        f"Output length vector should be {correct_length}. It is {output_len}"
+    )
 
 
 @pytest.mark.execution_timeout(60)
@@ -162,13 +162,13 @@ def test_forward_pass_pretraining_beats_encoder():
     output_rep, patch_len, restore_ids, kept_mask = beats_model(x, x_lens)
 
     # Check output representation
-    assert (
-        output_rep.size(0) == 2
-    ), f"Representation batch size should be 2. It is {output_rep.size(0)}"
+    assert output_rep.size(0) == 2, (
+        f"Representation batch size should be 2. It is {output_rep.size(0)}"
+    )
     correct_length = 96 // 4  # with 0.75 masking rate
-    assert (
-        output_rep.size(1) == correct_length
-    ), f"Representation length should be {correct_length}. It is {output_rep.size(1)}"
+    assert output_rep.size(1) == correct_length, (
+        f"Representation length should be {correct_length}. It is {output_rep.size(1)}"
+    )
     assert output_rep.size(2) == 768, "Output dim should be 768"
     assert tuple(patch_len.tolist()) == (48, 96)
 

@@ -38,9 +38,7 @@ if __name__ == "__main__":
     espnet3_pages = [{"text": "Overview", "link": "index.md"}]
     for dirname, text in espnet3_sections:
         if (espnet3_dir / dirname / "index.md").exists():
-            espnet3_pages.append(
-                {"text": text, "link": f"{dirname}/index.md"}
-            )
+            espnet3_pages.append({"text": text, "link": f"{dirname}/index.md"})
 
     # Create navbar (on the upper side of the page)
     navbars = [

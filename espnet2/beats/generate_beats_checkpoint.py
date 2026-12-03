@@ -80,9 +80,9 @@ def average_checkpoints(
             avg_state_dict = {k: v.clone() for k, v in encoder_state_dict.items()}
             expected_keys = set(encoder_state_dict.keys())
         else:
-            assert (
-                set(encoder_state_dict.keys()) == expected_keys
-            ), f"Checkpoint {checkpoint_path} has mismatched keys!"
+            assert set(encoder_state_dict.keys()) == expected_keys, (
+                f"Checkpoint {checkpoint_path} has mismatched keys!"
+            )
 
             for k in avg_state_dict:
                 avg_state_dict[k] += encoder_state_dict[k]
@@ -127,7 +127,7 @@ def convert_checkpoint(
         lightning_checkpoint,
         key_prefix=key_prefix,
     )
-    logger.info("Number of keys in state dict: " f"{len(encoder_state_dict)}")
+    logger.info(f"Number of keys in state dict: {len(encoder_state_dict)}")
     # Prepare config
     logger.info(f"Reading config from {espnet_model_config_path}")
     with open(espnet_model_config_path, "r") as f:

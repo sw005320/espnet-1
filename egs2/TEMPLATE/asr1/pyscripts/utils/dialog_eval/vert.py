@@ -87,7 +87,7 @@ def corpus_bleu(
     hyp_lengths, ref_lengths = 0, 0
 
     assert len(list_of_references) == len(hypotheses), (
-        "The number of hypotheses and their reference(s) should be the " "same "
+        "The number of hypotheses and their reference(s) should be the same "
     )
 
     # Iterate through each hypothesis and their corresponding references.
@@ -112,9 +112,9 @@ def corpus_bleu(
         bp = 0.0
     else:
         assert not no_length_penalty
-        assert (
-            averaging_mode != "arithmetic"
-        ), "Not sure how to apply length penalty when aurithmetic mode"
+        assert averaging_mode != "arithmetic", (
+            "Not sure how to apply length penalty when aurithmetic mode"
+        )
         bp = brevity_penalty(ref_lengths, hyp_lengths)
 
     # Uniformly re-weighting based on maximum hypothesis lengths if largest

@@ -177,7 +177,7 @@ class singing_tacotron(AbsSVS):
             self.output_activation_fn = getattr(F, output_activation)
         else:
             raise ValueError(
-                f"there is no such an activation function. " f"({output_activation})"
+                f"there is no such an activation function. ({output_activation})"
             )
 
         # set padding idx
@@ -278,16 +278,14 @@ class singing_tacotron(AbsSVS):
             att = AttForward(dec_idim, dunits, adim, aconv_chans, aconv_filts)
             if self.cumulate_att_w:
                 logging.warning(
-                    "cumulation of attention weights is disabled "
-                    "in forward attention."
+                    "cumulation of attention weights is disabled in forward attention."
                 )
                 self.cumulate_att_w = False
         elif self.atype == "forward_ta":
             att = AttForwardTA(dec_idim, dunits, adim, aconv_chans, aconv_filts, odim)
             if self.cumulate_att_w:
                 logging.warning(
-                    "cumulation of attention weights is disabled "
-                    "in forward attention."
+                    "cumulation of attention weights is disabled in forward attention."
                 )
                 self.cumulate_att_w = False
         elif self.atype == "GDCA":
@@ -443,9 +441,9 @@ class singing_tacotron(AbsSVS):
 
         # modify mod part of groundtruth
         if self.reduction_factor > 1:
-            assert olens.ge(
-                self.reduction_factor
-            ).all(), "Output length must be greater than or equal to reduction factor."
+            assert olens.ge(self.reduction_factor).all(), (
+                "Output length must be greater than or equal to reduction factor."
+            )
             olens = olens.new([olen - olen % self.reduction_factor for olen in olens])
             max_out = max(olens)
             ys = ys[:, :max_out]

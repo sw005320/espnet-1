@@ -36,7 +36,7 @@ for x in dir_dict:
             cls = line.split(" ")[4].replace("\n", "")
             spk = line.split(" ")[0]
             utt_id = spk + "_" + line.split(" ")[1]
-            data_dir = Path(split_path, f'{line.split(" ")[1]}.flac')
+            data_dir = Path(split_path, f"{line.split(' ')[1]}.flac")
 
             wav_scp_f.write(utt_id + " " + str(data_dir) + "\n")
             # text_f.write(utt_id + " " + cls + "\n")

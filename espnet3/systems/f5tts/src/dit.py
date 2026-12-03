@@ -75,9 +75,9 @@ class TextEmbedding(nn.Module):
         # zipvoice-style text late average upsampling (after text encoder)
         self.average_upsampling = average_upsampling
         if average_upsampling:
-            assert (
-                mask_padding
-            ), "text_embedding_average_upsampling requires text_mask_padding to be True"
+            assert mask_padding, (
+                "text_embedding_average_upsampling requires text_mask_padding to be True"
+            )
 
         if conv_layers > 0:
             self.extra_modeling = True

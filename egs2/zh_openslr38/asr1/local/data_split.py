@@ -32,9 +32,9 @@ speaker_ids = list(d.keys())
 random.shuffle(speaker_ids)
 
 num_speakers = len(speaker_ids)
-assert (
-    num_speakers == 855
-), "Number of speakers should be 855 in Free ST Chinese Mandarin Corpus."
+assert num_speakers == 855, (
+    "Number of speakers should be 855 in Free ST Chinese Mandarin Corpus."
+)
 
 num_train = int(train_size * num_speakers)
 num_test = int((num_speakers - num_train) / 2)

@@ -633,7 +633,7 @@ class Conv2dSubsampling2(torch.nn.Module):
             torch.nn.Conv2d(odim, odim, 3, 1),
             torch.nn.ReLU(inplace=True),
         )
-        self.out = torch.nn.Linear(odim * (((idim - 1) // 2 - 2)), odim)
+        self.out = torch.nn.Linear(odim * ((idim - 1) // 2 - 2), odim)
         self.pos_enc = (
             pos_enc if pos_enc is not None else PositionalEncoding(odim, dropout_rate)
         )

@@ -78,8 +78,7 @@ class TurnDetector(AbsVAD):
         """
         if max_turn_ms < min_speech_ms:
             raise ValueError(
-                f"max_turn_ms ({max_turn_ms}) is below min_speech_ms "
-                f"({min_speech_ms})"
+                f"max_turn_ms ({max_turn_ms}) is below min_speech_ms ({min_speech_ms})"
             )
         if median < 1 or median % 2 == 0:
             raise ValueError(f"median must be a positive odd number: {median}")

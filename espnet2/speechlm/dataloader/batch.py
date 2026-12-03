@@ -252,7 +252,7 @@ def batchfy(
         batches = batchfy_pack(valid_keys, key_to_length, batch_token)
     else:
         raise ValueError(
-            f"Invalid batch_method: {batch_method}. " f"Must be 'bucket' or 'pack'."
+            f"Invalid batch_method: {batch_method}. Must be 'bucket' or 'pack'."
         )
 
     batches = synchronize_batches(batches)

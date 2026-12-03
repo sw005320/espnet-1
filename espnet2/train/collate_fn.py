@@ -429,9 +429,9 @@ def common_collate_fn(
     data = [d for _, d in data]
 
     assert all(set(data[0]) == set(d) for d in data), "dict-keys mismatching"
-    assert all(
-        not k.endswith("_lengths") for k in data[0]
-    ), f"*_lengths is reserved: {list(data[0])}"
+    assert all(not k.endswith("_lengths") for k in data[0]), (
+        f"*_lengths is reserved: {list(data[0])}"
+    )
 
     output = {}
     for key in data[0]:

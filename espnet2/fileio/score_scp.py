@@ -168,9 +168,9 @@ class XMLWriter:
         self.data = {}
 
     def __setitem__(self, key: str, value: tuple):
-        assert (
-            len(value) == 4
-        ), "The xml values should include lyrics, note, segmentations and tempo"
+        assert len(value) == 4, (
+            "The xml values should include lyrics, note, segmentations and tempo"
+        )
         lyrics_seq, notes_seq, segs_seq, tempo = value
         xml_path = self.dir / f"{key}.musicxml"
         xml_path.parent.mkdir(parents=True, exist_ok=True)

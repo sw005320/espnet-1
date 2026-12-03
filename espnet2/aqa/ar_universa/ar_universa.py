@@ -298,19 +298,19 @@ class ARUniversa(AbsUniversa):
 
         """
         assert "metric_token" in metrics, "metric_token is required in metrics"
-        assert (
-            "metric_token_lengths" in metrics
-        ), "metric_token_lengths is required in metrics"
+        assert "metric_token_lengths" in metrics, (
+            "metric_token_lengths is required in metrics"
+        )
         metric_token, metric_token_lengths = (
             metrics["metric_token"],
             metrics["metric_token_lengths"],
         )
 
         batch_size = audio.shape[0]
-        assert (
-            metric_token_lengths.dim() == 1
-        ), "metric_token_lengths should be 1D tensor, but received {}".format(
-            metric_token_lengths.dim()
+        assert metric_token_lengths.dim() == 1, (
+            "metric_token_lengths should be 1D tensor, but received {}".format(
+                metric_token_lengths.dim()
+            )
         )
         # Check that batch_size is unified
         assert (
@@ -383,9 +383,9 @@ class ARUniversa(AbsUniversa):
             raise ValueError("ref_text_lengths is required with ref_text")
 
         if use_ref_text:
-            assert (
-                ref_text.shape[0] == batch_size
-            ), "mismatch batch size with ref_text {}".format(ref_text.shape[0])
+            assert ref_text.shape[0] == batch_size, (
+                "mismatch batch size with ref_text {}".format(ref_text.shape[0])
+            )
             ref_text = ref_text.masked_fill(ref_text == self.ignore_id, 0)
             # for data-parallel
             ref_text = ref_text[:, : ref_text_lengths.max()]
@@ -422,17 +422,17 @@ class ARUniversa(AbsUniversa):
         # 3. Cross attention
         enc_list = [audio_enc]
         if use_ref_audio:
-            ref_audio_mask = (
-                ~make_pad_mask(ref_audio_enc_lengths).to(audio_enc.device).unsqueeze(1)
-            )
+            ref_audio_mask = ~make_pad_mask(ref_audio_enc_lengths).to(
+                audio_enc.device
+            ).unsqueeze(1)
             ref_audio_info = self.cross_attention(
                 audio_enc, ref_audio_enc, ref_audio_enc, ref_audio_mask
             )
             enc_list.append(ref_audio_info)
         if use_ref_text:
-            ref_text_mask = (
-                ~make_pad_mask(ref_text_enc_lengths).to(audio_enc.device).unsqueeze(1)
-            )
+            ref_text_mask = ~make_pad_mask(ref_text_enc_lengths).to(
+                audio_enc.device
+            ).unsqueeze(1)
             ref_text_info = self.cross_attention(
                 audio_enc, ref_text_enc, ref_text_enc, ref_text_mask
             )

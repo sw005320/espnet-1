@@ -25,9 +25,7 @@ def to_device(m, x):
     elif isinstance(m, torch.Tensor):
         device = m.device
     else:
-        raise TypeError(
-            "Expected torch.nn.Module or torch.tensor, " f"bot got: {type(m)}"
-        )
+        raise TypeError(f"Expected torch.nn.Module or torch.tensor, bot got: {type(m)}")
     return x.to(device)
 
 
@@ -193,9 +191,9 @@ def _make_pad_mask(lengths, xs=None, length_dim=-1, maxlen=None):
             maxlen = xs.size(length_dim)
     else:
         assert xs is None, "When maxlen is specified, xs must not be specified."
-        assert maxlen >= int(
-            max(lengths)
-        ), f"maxlen {maxlen} must be >= max(lengths) {max(lengths)}"
+        assert maxlen >= int(max(lengths)), (
+            f"maxlen {maxlen} must be >= max(lengths) {max(lengths)}"
+        )
 
     seq_range = torch.arange(0, maxlen, dtype=torch.int64)
     seq_range_expand = seq_range.unsqueeze(0).expand(bs, maxlen)
@@ -203,9 +201,9 @@ def _make_pad_mask(lengths, xs=None, length_dim=-1, maxlen=None):
     mask = seq_range_expand >= seq_length_expand
 
     if xs is not None:
-        assert (
-            xs.size(0) == bs
-        ), f"The size of x.size(0) {xs.size(0)} must match the batch size {bs}"
+        assert xs.size(0) == bs, (
+            f"The size of x.size(0) {xs.size(0)} must match the batch size {bs}"
+        )
 
         if length_dim < 0:
             length_dim = xs.dim() + length_dim

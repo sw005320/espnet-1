@@ -13,7 +13,6 @@ pytest.importorskip("loralib")
 
 def init_S3prl_model():
     class Model(torch.nn.Module):
-
         def __init__(self, frontend_conf: dict = {"upstream": "hubert_base"}):
             super().__init__()
             try:

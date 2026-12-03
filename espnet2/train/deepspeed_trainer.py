@@ -49,7 +49,6 @@ class DeepSpeedTrainerOptions:
 
 
 class DeepSpeedTrainer(Trainer):
-
     @classmethod
     @typechecked
     def build_options(cls, args: argparse.Namespace) -> DeepSpeedTrainerOptions:

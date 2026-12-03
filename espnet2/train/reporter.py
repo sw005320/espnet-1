@@ -198,7 +198,7 @@ class SubReporter:
         if self.count == 0 or start == end:
             return ""
 
-        message = f"{self.epoch}epoch:{self.key}:" f"{start + 1}-{end}batch: "
+        message = f"{self.epoch}epoch:{self.key}:{start + 1}-{end}batch: "
 
         for idx, (key2, stats_list) in enumerate(self.stats.items()):
             assert len(stats_list) == self.count, (len(stats_list), self.count)
@@ -318,8 +318,7 @@ class Reporter:
             # maybe due to bug, this case also indicates 0-count.
             if self.epoch - 1 != 0:
                 warnings.warn(
-                    f"The stats of the previous epoch={self.epoch - 1}"
-                    f"doesn't exist."
+                    f"The stats of the previous epoch={self.epoch - 1}doesn't exist."
                 )
             total_count = 0
         else:

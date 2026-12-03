@@ -120,8 +120,7 @@ def prepare4pyannote(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        "Preparing CHiME-7 DASR data for fine-tuning"
-        "the Pyannote segmentation model.",
+        "Preparing CHiME-7 DASR data for fine-tuningthe Pyannote segmentation model.",
         add_help=True,
         usage="%(prog)s [options]",
     )

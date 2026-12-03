@@ -13,7 +13,7 @@ try:
     from pydub import AudioSegment
 except ModuleNotFoundError as error:
     raise ModuleNotFoundError(
-        "pydub needed for audio segmentation" "use pip to install pydub"
+        "pydub needed for audio segmentationuse pip to install pydub"
     ) from error
 
 
@@ -21,7 +21,7 @@ try:
     import pretty_midi
 except ModuleNotFoundError as error:
     raise ModuleNotFoundError(
-        "pretty_midi needed for midi data loading" "use pip to install pretty_midi"
+        "pretty_midi needed for midi data loadinguse pip to install pretty_midi"
     ) from error
 
 from espnet2.fileio.score_scp import SingingScoreWriter
@@ -84,9 +84,9 @@ def get_partitions(
     """
     midi_data = pretty_midi.PrettyMIDI(str(input_midi))
     times, tempo_changes = midi_data.get_tempo_changes()
-    assert (
-        len(tempo_changes) == 1
-    ), f"Unexpected tempo changes for {input_midi}: {tempo_changes}"
+    assert len(tempo_changes) == 1, (
+        f"Unexpected tempo changes for {input_midi}: {tempo_changes}"
+    )
     assert times[0] == 0.0, f"Unexpected start time={times[0]} for {input_midi}"
     bpm = tempo_changes[0]
 
@@ -180,9 +180,9 @@ def get_info_from_partitions(
     lyrics = midi_data.lyrics
 
     assert len(notes) == len(lyrics), "Mismatch between notes and lyrics length"
-    assert all(
-        [note.start == lyric.time for note, lyric in zip(notes, lyrics)]
-    ), f"Mismatch between notes and lyrics start time. Got {notes=}, {lyrics=}"
+    assert all([note.start == lyric.time for note, lyric in zip(notes, lyrics)]), (
+        f"Mismatch between notes and lyrics start time. Got {notes=}, {lyrics=}"
+    )
     assert all([start < end for start, end in partitions]), (
         f"Partition start time should be smaller than end time. Got {partitions=}."
         "This issue could be due to incomplete audio data."

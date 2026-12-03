@@ -76,9 +76,9 @@ def main():
     import speechproc
 
     # TODO(jiatong): add argument for stride and fs
-    assert (
-        args.vad_stride == 160
-    ), "due to the limit of rvad, we only support 160 stride"
+    assert args.vad_stride == 160, (
+        "due to the limit of rvad, we only support 160 stride"
+    )
     assert args.vad_fs == 16000, "due to the limit of rvad, we only support 16000 fs"
 
     Path(args.out_scp).parent.mkdir(parents=True, exist_ok=True)

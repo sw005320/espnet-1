@@ -117,8 +117,7 @@ def _patch_transformers_and_liger(monkeypatch):
 
     # Real Liger kernel runs on GPU only; swap in a deterministic CPU stub.
     monkeypatch.setattr(
-        "espnet2.speechlm.model.speechlm.lm.loss."
-        "LigerFusedLinearCrossEntropyFunction",
+        "espnet2.speechlm.model.speechlm.lm.loss.LigerFusedLinearCrossEntropyFunction",
         _FakeLigerFn,
     )
     _FakeLigerFn.calls.clear()

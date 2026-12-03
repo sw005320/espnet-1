@@ -36,7 +36,6 @@ def process_files(src, dst, partition):
         open(os.path.join(dst, "utt2spk"), "w") as f_utt2spk,
         open(os.path.join(dst, "wav.scp"), "w") as f_wav,
     ):
-
         for spk in spk2utt:
             f_spk2utt.write(f"{spk} {' '.join(spk2utt[spk])}\n")
         for utt, spk in utt2spk:

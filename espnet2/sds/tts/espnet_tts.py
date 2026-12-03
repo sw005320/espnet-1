@@ -80,7 +80,6 @@ class ESPnetTTSModel(AbsTTS):
             # randomly select speaker
             self.sids = np.array(np.random.randint(1, len(sid2spk)))
         if self.text2speech.use_spembs:
-
             xvector_ark = [
                 p
                 for p in glob.glob(

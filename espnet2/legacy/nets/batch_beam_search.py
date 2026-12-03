@@ -677,7 +677,8 @@ class BatchBeamSearch(BeamSearch):
             top_ids = (prev_hyp_ids * self.n_vocab + new_token_ids).unsqueeze(0)
         else:
             top_ids = weighted_scores.view(  # (B, K), values are `h * V + v`
-                n_utt, -1  # (B, H * V)
+                n_utt,
+                -1,  # (B, H * V)
             ).topk(self.beam_size, dim=-1)[1]
             # `top_ids` counts hypotheses within an utterance, so shift them
             # onto the flat axis before they can index anything

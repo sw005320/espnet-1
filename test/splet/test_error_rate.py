@@ -117,7 +117,9 @@ def test_matches_jiwer(unit):
     for _ in range(40):
         reference = [random.choice(vocabulary) for _ in range(random.randint(1, 15))]
         hypothesis = [
-            word for word in reference if random.random() > 0.2  # deletions
+            word
+            for word in reference
+            if random.random() > 0.2  # deletions
         ] + [random.choice(vocabulary) for _ in range(random.randint(0, 3))]
         random.shuffle(hypothesis)
         references.append(" ".join(reference))

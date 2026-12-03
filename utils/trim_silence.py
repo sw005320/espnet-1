@@ -77,8 +77,7 @@ def get_parser():
         choices=[1, 16, 24, 32],
         type=int,
         default=None,
-        help="Give the bit depth of the PCM, "
-        "then normalizes data to scale in [-1,1].",
+        help="Give the bit depth of the PCM, then normalizes data to scale in [-1,1].",
     )
     parser.add_argument(
         "rspecifier",

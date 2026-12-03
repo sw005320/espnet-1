@@ -404,7 +404,6 @@ def download_model(ckpt_dir):
 
 
 class OmniInference:
-
     def __init__(self, ckpt_dir="./checkpoint", device="cuda:0"):
         self.device = device
         if not os.path.exists(ckpt_dir):

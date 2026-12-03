@@ -73,9 +73,9 @@ def aggregate_results(logdir: str, scoredir: str, nj: int) -> None:
                     "{}: {}\n".format(key, sum([info[key] for info in score_info]))
                 )
                 error_rate_tags = key.split("_")
-                assert (
-                    len(error_rate_tags) == 3
-                ), "error rate must be in <tag>_<cer/wer>_<type> format"
+                assert len(error_rate_tags) == 3, (
+                    "error rate must be in <tag>_<cer/wer>_<type> format"
+                )
                 error_rate_tag, error_rate_type, error_type = error_rate_tags
                 if error_rate_tag not in cer_wer_score:
                     cer_wer_score[error_rate_tag] = {}

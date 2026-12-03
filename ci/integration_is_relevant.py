@@ -101,8 +101,7 @@ def main() -> int:
     paths, records = read(sys.stdin)
     if paths is None:
         print(
-            f"could not read the changed files; running the {suite} "
-            "integration tests"
+            f"could not read the changed files; running the {suite} integration tests"
         )
         return 0
     if records >= API_FILE_CAP:

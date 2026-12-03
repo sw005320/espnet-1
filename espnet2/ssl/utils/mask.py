@@ -79,7 +79,6 @@ class Masking(nn.Module):
         """
         B, T, C = x.shape
         if self.mask_prob > 0:
-
             mask_indices = _compute_mask_indices(
                 (B, T),
                 padding_mask,

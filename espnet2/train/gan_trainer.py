@@ -268,7 +268,7 @@ class GANTrainer(Trainer):
                                 scheduler.step()
                 else:
                     logging.warning(
-                        f"The grad norm is {grad_norm}. " "Skipping updating the model."
+                        f"The grad norm is {grad_norm}. Skipping updating the model."
                     )
                     # Must invoke scaler.update() if unscale_() is used in the
                     # iteration to avoid the following error:

@@ -72,9 +72,14 @@ def main():
                     continue
                 if args.max_utterances is not None and count >= args.max_utterances:
                     break
-                yield f"ml_superb2_{row['id']}", language, row[
-                    "audio"
-                ], None, None, None
+                yield (
+                    f"ml_superb2_{row['id']}",
+                    language,
+                    row["audio"],
+                    None,
+                    None,
+                    None,
+                )
                 count += 1
 
         write_manifest(

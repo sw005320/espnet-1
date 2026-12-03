@@ -36,7 +36,7 @@ def generate_output(source_dir, output_dir, input_file):
         open(os.path.join(output_dir, "wav.scp"), "w") as f_wav,
     ):
         for spk, utts in spk2utt.items():
-            f_spk2utt.write(f'{spk} {" ".join(utts)}\n')
+            f_spk2utt.write(f"{spk} {' '.join(utts)}\n")
         for utt in utt2spk:
             f_utt2spk.write(f"{utt[0]} {utt[1]}\n")
         for utt in wav_list:

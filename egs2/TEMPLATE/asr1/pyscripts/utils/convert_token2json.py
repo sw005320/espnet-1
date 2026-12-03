@@ -29,7 +29,6 @@ if __name__ == "__main__":
         open(args.token, "r", encoding="utf-8") as token_f,
         open(args.ref_scp, "r", encoding="utf-8") as ref_f,
     ):
-
         # preparing vocabulary
         vocab_json[0] = vocab_f.read().strip().split("\n")
         json.dump(

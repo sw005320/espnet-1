@@ -146,9 +146,9 @@ class UniversaBase(AbsUniversa):
         self.use_normalize = use_normalize
         self.use_mse = use_mse
         self.use_l1 = use_l1
-        assert (
-            self.use_mse or self.use_l1
-        ), "At least one loss function should be enabled"
+        assert self.use_mse or self.use_l1, (
+            "At least one loss function should be enabled"
+        )
         self.metric_pad_value = metric_pad_value
 
         # Legacy configs may index weights by ID; new configs can use metric names.
@@ -409,9 +409,9 @@ class UniversaBase(AbsUniversa):
         use_ref_text = self.use_ref_text and ref_text is not None
 
         if use_ref_text:
-            assert (
-                ref_text.shape[0] == batch_size
-            ), "mismatch batch size with ref_text {}".format(ref_text.shape[0])
+            assert ref_text.shape[0] == batch_size, (
+                "mismatch batch size with ref_text {}".format(ref_text.shape[0])
+            )
             ref_text = ref_text.masked_fill(ref_text == self.ignore_id, 0)
             # for data-parallel
             ref_text = ref_text[:, : ref_text_lengths.max()]
@@ -443,17 +443,17 @@ class UniversaBase(AbsUniversa):
         # 3. Cross attention
         enc_list = [audio_enc]
         if use_ref_audio:
-            ref_audio_mask = (
-                ~make_pad_mask(ref_audio_enc_lengths).to(audio_enc.device).unsqueeze(1)
-            )
+            ref_audio_mask = ~make_pad_mask(ref_audio_enc_lengths).to(
+                audio_enc.device
+            ).unsqueeze(1)
             ref_audio_info = self.cross_attention(
                 audio_enc, ref_audio_enc, ref_audio_enc, ref_audio_mask
             )
             enc_list.append(ref_audio_info)
         if use_ref_text:
-            ref_text_mask = (
-                ~make_pad_mask(ref_text_enc_lengths).to(audio_enc.device).unsqueeze(1)
-            )
+            ref_text_mask = ~make_pad_mask(ref_text_enc_lengths).to(
+                audio_enc.device
+            ).unsqueeze(1)
             ref_text_info = self.cross_attention(
                 audio_enc, ref_text_enc, ref_text_enc, ref_text_mask
             )

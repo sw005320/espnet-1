@@ -122,7 +122,7 @@ def test_subsampling_state_dict_compatibility(subsampling_cls):
         elif key == "out.bias":
             legacy_state_dict["out.0.bias"] = value
         elif key.startswith("pos_enc."):
-            legacy_state_dict[f"out.1.{key[len('pos_enc.'):]}"] = value
+            legacy_state_dict[f"out.1.{key[len('pos_enc.') :]}"] = value
         else:
             legacy_state_dict[key] = value
 

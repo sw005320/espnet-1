@@ -249,13 +249,14 @@ class CategoryChunkIterFactory(AbsIterFactory):
                 cache_id_list += [id_ for _ in range(N)]
 
                 if len(cache_id_list) > self.num_cache_chunks:
-                    cache_id_list, cache_chunks = (
-                        yield from self._generate_mini_batches(
-                            cache_id_list,
-                            cache_chunks,
-                            shuffle,
-                            state,
-                        )
+                    (
+                        cache_id_list,
+                        cache_chunks,
+                    ) = yield from self._generate_mini_batches(
+                        cache_id_list,
+                        cache_chunks,
+                        shuffle,
+                        state,
                     )
 
                 if len(chunk_lengths) == 0:

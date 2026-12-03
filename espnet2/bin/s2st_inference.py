@@ -979,8 +979,7 @@ def get_parser():
         type=str_or_none,
         default=None,
         choices=["char", "bpe", None],
-        help="The token type for ST model. "
-        "If not given, refers from the training args",
+        help="The token type for ST model. If not given, refers from the training args",
     )
     group.add_argument(
         "--st_subtask_bpemodel",

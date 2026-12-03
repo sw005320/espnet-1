@@ -63,9 +63,9 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
     assert args.duration in ["10min", "1h"], "we only support 10min or 1h setting"
-    assert (
-        args.lang in SINGLE_LANG
-    ), "the language {} is not in our recommend set".format(args.lang)
+    assert args.lang in SINGLE_LANG, (
+        "the language {} is not in our recommend set".format(args.lang)
+    )
 
     langs_info = {}
 

@@ -76,7 +76,7 @@ with (
             if n.endswith(".wav")
         ]
         for wav in wav_list:
-            uttid = f'{label.strip("_")}_{wav.rstrip(".wav")}'
+            uttid = f"{label.strip('_')}_{wav.rstrip('.wav')}"
             text_f.write(uttid + " " + label + "\n")
             wav_scp_f.write(
                 uttid
@@ -147,7 +147,7 @@ for name in ["train", "dev"]:
                     label = word
                 else:
                     label = UNKNOWN
-                uttid = f'{word.strip("_")}_{wav.rstrip(".wav")}'
+                uttid = f"{word.strip('_')}_{wav.rstrip('.wav')}"
                 text_f.write(uttid + " " + label + "\n")
                 wav_scp_f.write(uttid + " " + wav_abspath + "\n")
                 utt2spk_f.write(uttid + " " + uttid + "\n")
@@ -165,7 +165,7 @@ for name in ["train", "dev"]:
                     0, wav_data.shape[0] - SAMPLE_RATE, SAMPLE_RATE // 9
                 ):
                     audio_segment = wav_data[start : start + SAMPLE_RATE]
-                    uttid = f'{wav.rstrip(".wav")}_{start:08d}'
+                    uttid = f"{wav.rstrip('.wav')}_{start:08d}"
                     wavfile.write(
                         os.path.join(processed_dir, f"{uttid}.wav"),
                         SAMPLE_RATE,

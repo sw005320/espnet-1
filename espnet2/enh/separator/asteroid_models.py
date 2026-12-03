@@ -34,9 +34,9 @@ class AsteroidModel_Converter(AbsSeparator):
         """
         super(AsteroidModel_Converter, self).__init__()
 
-        assert (
-            encoder_output_dim == 1
-        ), encoder_output_dim  # The input should in raw-wave domain.
+        assert encoder_output_dim == 1, (
+            encoder_output_dim
+        )  # The input should in raw-wave domain.
 
         # Please make sure the installation of Asteroid.
         # https://github.com/asteroid-team/asteroid

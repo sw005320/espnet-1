@@ -28,7 +28,6 @@ def prepare_data():
             open(wav_file, "w", encoding="utf-8") as f_wav,
             open(u2s_file, "w", encoding="utf-8") as f_u2s,
         ):
-
             for i, example in enumerate(ds[hf_split]):
                 utt_id = f"rw_{espnet_split}_{i:05d}"
 

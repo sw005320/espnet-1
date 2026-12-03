@@ -353,9 +353,7 @@ class k2Speech2Text:
             )  # [batch, T, dim]
             encoder_out_lens = encoder_out_lens.index_select(
                 0, path_to_seq_map.to(torch.long)
-            ).to(
-                self.device
-            )  # [batch]
+            ).to(self.device)  # [batch]
 
             decoder_scores = -self.asr_model.batchify_nll(
                 encoder_out, encoder_out_lens, ys_pad, ys_pad_lens, self.nll_batch_size

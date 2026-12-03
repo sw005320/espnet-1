@@ -56,7 +56,6 @@ def test_extract_embed_lid_basic_logic(tmp_path):
         patch("espnet2.bin.lid_inference.os.remove"),
         patch("espnet2.bin.lid_inference.os.path.exists", return_value=False),
     ):
-
         mock_distributed_option = MagicMock()
         mock_distributed_option.distributed = False
         mock_distributed_option.dist_rank = 0
@@ -170,7 +169,6 @@ def test_gen_tsne_plot(tmp_path, sample_embeddings):
         with patch("espnet2.bin.lid_inference.TSNE", return_value=mock_tsne_instance):
             # Mock logging to avoid log output during tests
             with patch("espnet2.bin.lid_inference.logging.info"):
-
                 # Execute the function - this should now work without real dependencies
                 gen_tsne_plot(
                     lang_to_embds_dic=sample_embeddings,

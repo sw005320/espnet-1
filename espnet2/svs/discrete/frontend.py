@@ -43,9 +43,9 @@ class MERTFrontend(AbsFrontend):
         model.eval()
 
         if layer != -1:
-            assert (
-                not multilayer_feature
-            ), "multilayer feature will be deactivated, when specific layer used"
+            assert not multilayer_feature, (
+                "multilayer feature will be deactivated, when specific layer used"
+            )
 
         self.multilayer_feature = multilayer_feature
         self.layer = layer
@@ -64,9 +64,9 @@ class MERTFrontend(AbsFrontend):
         Output - sequence of tiled representations
                  shape: (batch_size, seq_len * factor, feature_dim)
         """
-        assert (
-            len(feature.shape) == 3
-        ), "Input argument `feature` has invalid shape: {}".format(feature.shape)
+        assert len(feature.shape) == 3, (
+            "Input argument `feature` has invalid shape: {}".format(feature.shape)
+        )
         tiled_feature = feature.repeat(1, 1, self.tile_factor)
         tiled_feature = tiled_feature.reshape(
             feature.size(0), feature.size(1) * self.tile_factor, feature.size(2)
@@ -128,9 +128,9 @@ class EnCodecFrontend(AbsFrontend):
         model.eval()
         processor = AutoProcessor.from_pretrained(download_path)
         if layer != -1:
-            assert (
-                not multilayer_feature
-            ), "multilayer feature will be deactivated, when specific layer used"
+            assert not multilayer_feature, (
+                "multilayer feature will be deactivated, when specific layer used"
+            )
 
         self.multilayer_feature = multilayer_feature
         self.layer = layer - 1
@@ -157,10 +157,10 @@ class EnCodecFrontend(AbsFrontend):
             48000: {3: 2, 6: 4, 12: 8, 24: 16},
         }
         assert self.bandwidth in self.n_q[self.fs], "Bandwidth not supported."
-        assert (
-            self.layer < self.n_q[self.fs][self.bandwidth]
-        ), "For {}kps, n_q = {}".format(
-            self.bandwidth, self.n_q[self.fs][self.bandwidth]
+        assert self.layer < self.n_q[self.fs][self.bandwidth], (
+            "For {}kps, n_q = {}".format(
+                self.bandwidth, self.n_q[self.fs][self.bandwidth]
+            )
         )
 
     def _tile_representations(self, feature):
@@ -172,9 +172,9 @@ class EnCodecFrontend(AbsFrontend):
         Output - sequence of tiled representations
                  shape: (batch_size, seq_len * factor, feature_dim)
         """
-        assert (
-            len(feature.shape) == 3
-        ), "Input argument `feature` has invalid shape: {}".format(feature.shape)
+        assert len(feature.shape) == 3, (
+            "Input argument `feature` has invalid shape: {}".format(feature.shape)
+        )
         tiled_feature = feature.repeat(1, 1, self.tile_factor)
         tiled_feature = tiled_feature.reshape(
             feature.size(0), feature.size(1) * self.tile_factor, feature.size(2)

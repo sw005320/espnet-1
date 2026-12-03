@@ -68,9 +68,7 @@ def average_nbest_models(
                 sym_op.symlink_to(op.name)
             else:
                 op = output_dir / f"{ph}.{cr}.ave_{n}best.{suffix}pth"
-                logging.info(
-                    f"Averaging {n}best models: " f'criterion="{ph}.{cr}": {op}'
-                )
+                logging.info(f'Averaging {n}best models: criterion="{ph}.{cr}": {op}')
 
                 avg = None
                 # 2.a. Averaging model

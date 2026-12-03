@@ -172,7 +172,6 @@ def score_dialect(references, lids, hyps):
 """
 
 if __name__ == "__main__":
-
     parser = argparse.ArgumentParser()
     parser.add_argument("--exp_dir")
     args = parser.parse_args()

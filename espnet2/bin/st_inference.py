@@ -465,7 +465,9 @@ class Speech2Text:
 
     @torch.no_grad()
     @typechecked
-    def __call__(self, speech: Union[torch.Tensor, np.ndarray]) -> Union[
+    def __call__(
+        self, speech: Union[torch.Tensor, np.ndarray]
+    ) -> Union[
         List[
             Tuple[
                 Optional[str], List[str], List[int], Union[Hypothesis, TransHypothesis]
@@ -1018,16 +1020,14 @@ def get_parser():
         type=str_or_none,
         default=None,
         choices=["char", "bpe", None],
-        help="The token type for ST model. "
-        "If not given, refers from the training args",
+        help="The token type for ST model. If not given, refers from the training args",
     )
     group.add_argument(
         "--src_token_type",
         type=str_or_none,
         default=None,
         choices=["char", "bpe", None],
-        help="The token type for ST model. "
-        "If not given, refers from the training args",
+        help="The token type for ST model. If not given, refers from the training args",
     )
     group.add_argument(
         "--bpemodel",

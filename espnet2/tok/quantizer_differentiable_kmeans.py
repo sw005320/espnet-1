@@ -102,7 +102,7 @@ class DifferentiableKMeans(AbsSpeechTokenizerQuantizer):
             )
         if not 0.0 < temperature_decay <= 1.0:
             raise ValueError(
-                "temperature_decay must be in (0, 1], but got " f"{temperature_decay}"
+                f"temperature_decay must be in (0, 1], but got {temperature_decay}"
             )
 
         if centroids.ndim != 2:

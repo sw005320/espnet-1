@@ -284,8 +284,7 @@ class LIDTask(AbsTask):
             "--num_eval",
             type=int,
             default=10,
-            help="Number of segments to make from one utterance in the "
-            "inference phase",
+            help="Number of segments to make from one utterance in the inference phase",
         )
 
         group.add_argument(
@@ -300,7 +299,9 @@ class LIDTask(AbsTask):
 
     @classmethod
     @typechecked
-    def build_collate_fn(cls, args: argparse.Namespace, train: bool) -> Callable[
+    def build_collate_fn(
+        cls, args: argparse.Namespace, train: bool
+    ) -> Callable[
         [Collection[Tuple[str, Dict[str, np.ndarray]]]],
         Tuple[List[str], Dict[str, torch.Tensor]],
     ]:

@@ -636,8 +636,7 @@ def inference(
                             for i in range(len(speech) // sim_chunk_length):
                                 speech2text(
                                     speech=speech[
-                                        i
-                                        * sim_chunk_length : (i + 1)
+                                        i * sim_chunk_length : (i + 1)
                                         * sim_chunk_length
                                     ],
                                     is_final=False,
@@ -764,13 +763,13 @@ def get_parser():
         "--encoded_feat_length_limit",
         type=int,
         default=0,
-        help="Limit the lengths of the encoded feature" "to input to the decoder.",
+        help="Limit the lengths of the encoded featureto input to the decoder.",
     )
     group.add_argument(
         "--decoder_text_length_limit",
         type=int,
         default=0,
-        help="Limit the lengths of the text" "to input to the decoder.",
+        help="Limit the lengths of the textto input to the decoder.",
     )
 
     group = parser.add_argument_group("Text converter related")
@@ -779,8 +778,7 @@ def get_parser():
         type=str_or_none,
         default=None,
         choices=["char", "bpe", None],
-        help="The token type for ST model. "
-        "If not given, refers from the training args",
+        help="The token type for ST model. If not given, refers from the training args",
     )
     group.add_argument(
         "--bpemodel",

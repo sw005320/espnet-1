@@ -110,7 +110,7 @@ def test_forward_encodes_the_utterance_as_one_segment(recorder):
 
     # calls[0] is the input wav forward() builds; the rest are output segments.
     assert len(recorder.calls) == 2, (
-        "expected exactly one output AudioSegment, got " f"{len(recorder.calls) - 1}"
+        f"expected exactly one output AudioSegment, got {len(recorder.calls) - 1}"
     )
 
 

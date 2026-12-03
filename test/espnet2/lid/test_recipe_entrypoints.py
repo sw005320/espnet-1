@@ -97,9 +97,7 @@ def test_stage1_forwards_corpus_path(recipe_environment, dataset):
     recipe = recipe_environment
     (recipe / "local/data.sh").symlink_to(RECIPE / "local/data.sh")
     (recipe / "local" / f"prepare_{dataset}.sh").write_text(
-        "set -eu\n"
-        '[ "$1" = --dataset_path ]\n'
-        'printf "%s\\n" "$2" > corpus_path.txt\n'
+        'set -eu\n[ "$1" = --dataset_path ]\nprintf "%s\\n" "$2" > corpus_path.txt\n'
     )
     subprocess.run(
         [
@@ -178,7 +176,7 @@ def test_combine_entrypoint_custom_dump_and_output(recipe_environment, monkeypat
     package.mkdir()
     (package / "__init__.py").touch()
     (package / "lang2vec.py").write_text(
-        "def get_features(languages, feature):\n" "    return {'eng': [0.25, 0.5]}\n"
+        "def get_features(languages, feature):\n    return {'eng': [0.25, 0.5]}\n"
     )
     monkeypatch.setenv("PYTHONPATH", str(recipe))
     subprocess.run(

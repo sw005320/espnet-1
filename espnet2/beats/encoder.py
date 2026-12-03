@@ -283,9 +283,9 @@ class BeatsEncoder(AbsEncoder):
         # Positional embeddings applied before cross-attention with decoder.
         self.cross_embed_positions = None
         if add_positional_information:
-            assert (
-                max_positions is not None
-            ), "max_positions must be provided in the config."
+            assert max_positions is not None, (
+                "max_positions must be provided in the config."
+            )
             learned_pos_dim = (
                 config.encoder_embed_dim
                 if not self.conformer_adapter
@@ -303,9 +303,9 @@ class BeatsEncoder(AbsEncoder):
         self.mask_ratio = config.mask_ratio
         self.use_flash_attn = config.use_flash_attn
         if self.use_flash_attn:
-            assert V(torch.__version__) >= V(
-                "2.0.0"
-            ), "Flash attention requires PyTorch >= 2.0"
+            assert V(torch.__version__) >= V("2.0.0"), (
+                "Flash attention requires PyTorch >= 2.0"
+            )
         if is_pretraining:
             assert config.mask_ratio > 0.0, "mask_ratio must be > 0.0 for pretraining."
         self.config = config
@@ -336,7 +336,6 @@ class BeatsEncoder(AbsEncoder):
         """
         logging.info("Beats parameter loading function called.")
         if self.loaded_state_dict_ is not None:
-
             load_info = self.load_state_dict(
                 self.loaded_state_dict_["model"], strict=False
             )
@@ -565,9 +564,9 @@ class BeatsEncoder(AbsEncoder):
         restore_ids = None
         kept_mask = None
         if self.is_pretraining:
-            assert (
-                max_layer is None
-            ), "During pretraining max_layer should be set to None!"
+            assert max_layer is None, (
+                "During pretraining max_layer should be set to None!"
+            )
             patch_padding_mask = padding_mask.clone()
             # kept_mask: 1 - kept, 0 - removed, corresponding to features
             # features, padding_mask will be shortened to only keep the kept positions
@@ -592,9 +591,9 @@ class BeatsEncoder(AbsEncoder):
 
         if self.use_weighted_representation:
             repr_layer_weights = nn.functional.softmax(self.layer_weights, dim=-2)
-            assert (
-                max_layer is not None
-            ), "max_layer must not be None when using weighted representations."
+            assert max_layer is not None, (
+                "max_layer must not be None when using weighted representations."
+            )
             features = (
                 torch.stack(
                     [
@@ -665,9 +664,11 @@ class BeatsPretrainingPredictor(nn.Module):
         if beats_config.relative_position_embedding:
             for i in range(1, beats_config.decoder_layers):
                 del self.decoder_blocks[i].self_attn.relative_attention_bias
-                self.decoder_blocks[i].self_attn.relative_attention_bias = (
-                    self.decoder_blocks[0].self_attn.relative_attention_bias
-                )
+                self.decoder_blocks[
+                    i
+                ].self_attn.relative_attention_bias = self.decoder_blocks[
+                    0
+                ].self_attn.relative_attention_bias
         self.decoder_norm = nn.LayerNorm(beats_config.decoder_embed_dim)
         self.decoder_pred = nn.Linear(
             beats_config.decoder_embed_dim, beats_config.codebook_vocab_size, bias=True
@@ -1063,16 +1064,16 @@ class MultiheadAttention(nn.Module):
         self.head_dim = embed_dim // num_heads
         self.q_head_dim = self.head_dim
         self.k_head_dim = self.head_dim
-        assert (
-            self.head_dim * num_heads == self.embed_dim
-        ), "embed_dim must be divisible by num_heads"
+        assert self.head_dim * num_heads == self.embed_dim, (
+            "embed_dim must be divisible by num_heads"
+        )
         self.scaling = self.head_dim**-0.5
 
         self.self_attention = self_attention
         self.encoder_decoder_attention = encoder_decoder_attention
 
         assert not self.self_attention or self.qkv_same_dim, (
-            "Self-attention requires query, key and " "value to be of the same size"
+            "Self-attention requires query, key and value to be of the same size"
         )
 
         k_bias = True
@@ -1383,13 +1384,13 @@ class MultiheadAttention(nn.Module):
         # ----- Switch: use flash-attn attention if enabled -------------------------
         if self.use_flash_attn:
             assert not before_softmax, "Flash attention does not support before_softmax"
-            assert (
-                not need_weights
-            ), "Flash attention does not support returning attention weights"
+            assert not need_weights, (
+                "Flash attention does not support returning attention weights"
+            )
             if key_padding_mask is not None:
-                assert (
-                    attn_mask is None
-                ), "key_padding_mask not supported with attn_mask"
+                assert attn_mask is None, (
+                    "key_padding_mask not supported with attn_mask"
+                )
                 attn_mask = key_padding_mask == 0  # B x keylen(srclen)
                 attn_mask = attn_mask.unsqueeze(1).expand(-1, tgt_len, -1)
 
@@ -1774,17 +1775,17 @@ def quant_noise(module, p, block_size):
 
     # 2D matrix
     if not is_conv:
-        assert (
-            module.weight.size(1) % block_size == 0
-        ), "Input features must be a multiple of block sizes"
+        assert module.weight.size(1) % block_size == 0, (
+            "Input features must be a multiple of block sizes"
+        )
 
     # 4D matrix
     else:
         # 1x1 convolutions
         if module.kernel_size == (1, 1):
-            assert (
-                module.in_channels % block_size == 0
-            ), "Input channels must be a multiple of block sizes"
+            assert module.in_channels % block_size == 0, (
+                "Input channels must be a multiple of block sizes"
+            )
         # regular convolutions
         else:
             k = module.kernel_size[0] * module.kernel_size[1]

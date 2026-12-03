@@ -64,7 +64,7 @@ def resolve_recipe(recipe: str) -> Path:
         available = _list_available(egs3)
         hint = "\n  ".join(available) if available else "(none found)"
         raise FileNotFoundError(
-            f"Recipe {recipe!r} not found in {egs3}.\n" f"Available recipes:\n  {hint}"
+            f"Recipe {recipe!r} not found in {egs3}.\nAvailable recipes:\n  {hint}"
         )
     return recipe_path
 

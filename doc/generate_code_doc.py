@@ -194,8 +194,7 @@ def generate_docstring_with_llm(code_snippet, element_type, args):
             f"'{args.llm_type}'.{Colors.ENDC}"
         )
         logging.warning(
-            "Would have generated a docstring for "
-            f"this {element_type.lower()}:"
+            f"Would have generated a docstring for this {element_type.lower()}:"
         )
         logging.warning(code_snippet)
         logging.warning("---")
@@ -471,8 +470,7 @@ def main(args):
         file_path = error["file_path"]
         line_num = error["line"]
         logging.info(
-            "\nProcessing error "
-            f"{error['error']} in {file_path} at line {line_num}"
+            f"\nProcessing error {error['error']} in {file_path} at line {line_num}"
         )
 
         generated_docstring = None

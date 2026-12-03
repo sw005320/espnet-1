@@ -37,7 +37,6 @@ def tiny_wav2vec2_checkpoint(tmp_path):
 
 def init_S3prl_model(frontend_conf={"upstream": "hubert_base"}):
     class Model(torch.nn.Module):
-
         def __init__(self, frontend_conf: dict = {"upstream": "hubert_base"}):
             super().__init__()
             print(frontend_conf)

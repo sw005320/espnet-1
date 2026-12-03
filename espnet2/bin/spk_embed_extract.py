@@ -44,8 +44,7 @@ def extract_embed(args):
             _rank = ""
         else:
             _rank = (
-                f":{distributed_option.dist_rank}/"
-                f"{distributed_option.dist_world_size}"
+                f":{distributed_option.dist_rank}/{distributed_option.dist_world_size}"
             )
 
         logging.basicConfig(
@@ -310,8 +309,7 @@ def get_parser():
         "--no_forward_run",
         type=str2bool,
         default=False,
-        help="Just only iterating data loading without "
-        "model forwarding and training",
+        help="Just only iterating data loading without model forwarding and training",
     )
     group.add_argument(
         "--sort_in_batch",

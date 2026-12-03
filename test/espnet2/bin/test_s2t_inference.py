@@ -217,7 +217,8 @@ def test_a_config_at_odds_with_itself_is_named(s2t_config_file):
     first = speech2text.converter.token2id["<0.00>"]
     speech2text.converter.token2id["<20.00>"] = first + 1000
     speech2text.preprocessor_conf.update(
-        speech_length=30, last_time_symbol="<20.00>"  # the symbols say 20
+        speech_length=30,
+        last_time_symbol="<20.00>",  # the symbols say 20
     )
 
     with pytest.raises(RuntimeError, match="span 20 s.*speech_length says 30"):

@@ -14,7 +14,6 @@ from espnet2.legacy.nets.pytorch_backend.nets_utils import make_pad_mask
 
 
 class LinearDecoder(AbsDecoder):
-
     @typechecked
     def __init__(
         self,

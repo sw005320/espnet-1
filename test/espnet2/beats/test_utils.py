@@ -67,9 +67,9 @@ def test_forward_padding_mask_conv():
     padding_mask3 = forward_padding_mask_conv(padding_mask, n_dim, conv2d_module)
     assert padding_mask3.shape == (1, 1000 * 8)
     assert (~padding_mask3[0, : 250 * 8]).all(), "First quarter should be unpadded"
-    assert (
-        padding_mask3[0, 250 * 8 : 375 * 8].sum() == 125 * 8
-    ), "Middle quarter should be partially padded"
+    assert padding_mask3[0, 250 * 8 : 375 * 8].sum() == 125 * 8, (
+        "Middle quarter should be partially padded"
+    )
     assert (~padding_mask3[0, 375 * 8 :]).all(), "Rest should be unpadded"
 
     # Test case 4: All padding (fully masked input)
@@ -94,9 +94,9 @@ def test_forward_padding_mask_conv():
         4000 * 8,
     ), f"Expected shape (1, 4000 * 8), got {padding_mask6.shape}"
     assert (~padding_mask6[0, : 2000 * 8]).all(), "First half should be unpadded"
-    assert (
-        padding_mask6[0, 2000 * 8 :].sum() == 2000 * 8
-    ), "Second half should be fully padded"
+    assert padding_mask6[0, 2000 * 8 :].sum() == 2000 * 8, (
+        "Second half should be fully padded"
+    )
 
     # Test case 7: Padding in irregular intervals
     padding_mask = torch.zeros(1, 16000, dtype=torch.bool)
@@ -105,15 +105,15 @@ def test_forward_padding_mask_conv():
     padding_mask[:, 9000:12000] = True
     padding_mask7 = forward_padding_mask_conv(padding_mask, n_dim, conv2d_module)
     assert padding_mask7.shape == (1, 1000 * 8)
-    assert (
-        padding_mask7[0, 125 * 8 : 187 * 8].sum() == 62 * 8
-    ), "First irregular padding segment should be correct"
-    assert (
-        padding_mask7[0, 312 * 8 : 437 * 8].sum() == 125 * 8
-    ), "Second irregular padding segment should be correct"
-    assert (
-        padding_mask7[0, 562 * 8 : 750 * 8].sum() == 188 * 8
-    ), "Third irregular padding segment should be correct"
+    assert padding_mask7[0, 125 * 8 : 187 * 8].sum() == 62 * 8, (
+        "First irregular padding segment should be correct"
+    )
+    assert padding_mask7[0, 312 * 8 : 437 * 8].sum() == 125 * 8, (
+        "Second irregular padding segment should be correct"
+    )
+    assert padding_mask7[0, 562 * 8 : 750 * 8].sum() == 188 * 8, (
+        "Third irregular padding segment should be correct"
+    )
 
     # Test case 8: Batch input (multiple examples)
     padding_mask = torch.zeros(2, 16000, dtype=torch.bool)
@@ -121,18 +121,18 @@ def test_forward_padding_mask_conv():
     padding_mask[1, 4000:12000] = True
     padding_mask8 = forward_padding_mask_conv(padding_mask, n_dim, conv2d_module)
     assert padding_mask8.shape == (2, 1000 * 8)
-    assert (
-        padding_mask8[0, : 500 * 8].sum() == 0
-    ), "Batch 0: First half should be unpadded"
-    assert (
-        padding_mask8[0, 500 * 8 :].sum() == 500 * 8
-    ), "Batch 0: Second half should be fully padded"
-    assert (
-        padding_mask8[1, : 250 * 8].sum() == 0
-    ), "Batch 1: First quarter should be unpadded"
-    assert (
-        padding_mask8[1, 250 * 8 : 750 * 8].sum() == 500 * 8
-    ), "Batch 1: Middle half should be fully padded"
-    assert (
-        padding_mask8[1, 750 * 8 :].sum() == 0
-    ), "Batch 1: Last quarter should be unpadded"
+    assert padding_mask8[0, : 500 * 8].sum() == 0, (
+        "Batch 0: First half should be unpadded"
+    )
+    assert padding_mask8[0, 500 * 8 :].sum() == 500 * 8, (
+        "Batch 0: Second half should be fully padded"
+    )
+    assert padding_mask8[1, : 250 * 8].sum() == 0, (
+        "Batch 1: First quarter should be unpadded"
+    )
+    assert padding_mask8[1, 250 * 8 : 750 * 8].sum() == 500 * 8, (
+        "Batch 1: Middle half should be fully padded"
+    )
+    assert padding_mask8[1, 750 * 8 :].sum() == 0, (
+        "Batch 1: Last quarter should be unpadded"
+    )

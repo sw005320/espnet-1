@@ -110,7 +110,6 @@ def reconstruct_tensors(flattened_output, device=None):
     n_tensors = count_elements_between_hashes(flattened_output)
     if n_tensors == 7:
         for i in range(0, len(flattened_output), 8):
-
             tensor1.append(flattened_output[i + 1])
             tensor2.append(flattened_output[i + 2])
             tensor3.append(flattened_output[i + 3])
@@ -127,7 +126,6 @@ def reconstruct_tensors(flattened_output, device=None):
 
     if n_tensors == 15:
         for i in range(0, len(flattened_output), 16):
-
             tensor1.append(flattened_output[i + 1])
             tensor2.append(flattened_output[i + 2])
             tensor3.append(flattened_output[i + 3])

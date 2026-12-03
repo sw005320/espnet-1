@@ -129,9 +129,9 @@ def process_utterance(
         if aligned_note == "xx":
             notes.append(0)  # rest
         else:
-            assert (
-                aligned_note.isdigit()
-            ), f"aligned_note={aligned_note} is not an integer"
+            assert aligned_note.isdigit(), (
+                f"aligned_note={aligned_note} is not an integer"
+            )
             aligned_note = int(aligned_note)
             notes.append(aligned_note)
         phns.append(phn)

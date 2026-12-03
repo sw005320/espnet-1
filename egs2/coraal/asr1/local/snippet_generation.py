@@ -243,7 +243,7 @@ if __name__ == "__main__":
             "Help: python local/snippet_generation.py <input_folder> "
             "<output_folder> <min_duration> <max_duration>"
         )
-        print("ex: python local/snippet_generation.py " "downloads downloads 0.1 30")
+        print("ex: python local/snippet_generation.py downloads downloads 0.1 30")
         print(
             "Note: This script assumes all files (metadata and wav) "
             "are in <input_folder> with no nested folders"

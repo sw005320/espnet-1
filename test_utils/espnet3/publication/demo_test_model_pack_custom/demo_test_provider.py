@@ -9,8 +9,7 @@ class DemoTestProvider:
         def model(speech, image):
             return {
                 "hyp": (
-                    f"speech={int(speech is not None)} "
-                    f"image={int(image is not None)}"
+                    f"speech={int(speech is not None)} image={int(image is not None)}"
                 )
             }
 

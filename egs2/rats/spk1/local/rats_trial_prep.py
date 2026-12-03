@@ -59,7 +59,6 @@ def main(args):
 
     with open(args.out, "w") as f_out:
         for i in tqdm(range(0, n_trials, batch_size)):
-
             batch_spks = random_spks[i : i + batch_size]
             batch_classes = class_indices[i : i + batch_size]
             batch_trials = []

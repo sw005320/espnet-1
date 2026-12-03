@@ -26,8 +26,7 @@ def get_parser():
         type=str,
         default="mat",
         choices=["mat", "hdf5"],
-        help="Specify the file format for output. "
-        '"mat" is the matrix format in kaldi',
+        help='Specify the file format for output. "mat" is the matrix format in kaldi',
     )
     parser.add_argument(
         "--compress", type=strtobool, default=False, help="Save in compressed format"
@@ -36,7 +35,7 @@ def get_parser():
         "--compression-method",
         type=int,
         default=2,
-        help="Specify the method(if mat) or " "gzip-level(if hdf5)",
+        help="Specify the method(if mat) or gzip-level(if hdf5)",
     )
     parser.add_argument("--verbose", "-V", default=0, type=int, help="Verbose option")
 

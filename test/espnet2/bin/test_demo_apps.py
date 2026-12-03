@@ -178,7 +178,7 @@ def test_each_demo_caps_its_input_and_says_so(name):
     assert len(caps) == 1, f"{name}: expected one MAX_* cap, found {caps}"
     constant, _ = caps[0]
     assert constant in _compared_against(name), (
-        f"{name}: {constant} is declared but the input is never measured " "against it"
+        f"{name}: {constant} is declared but the input is never measured against it"
     )
     assert constant in _named_in_messages(name), (
         f"{name}: {constant} limits the input without a gr.Warning or "

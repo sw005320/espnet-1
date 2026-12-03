@@ -97,9 +97,9 @@ class ESPnetUASRModel(AbsESPnetModel):
         self.eos = self.token_id_converter.tokens2ids([eos_token])[0]
 
         self.kenlm = None
-        assert (
-            kenlm is not None
-        ), "kenlm is not installed, please install from tools/installers"
+        assert kenlm is not None, (
+            "kenlm is not installed, please install from tools/installers"
+        )
         if kenlm_path:
             self.kenlm = kenlm.Model(kenlm_path)
 

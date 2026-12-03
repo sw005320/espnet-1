@@ -5,7 +5,6 @@ import random
 import sys
 
 if __name__ == "__main__":
-
     if len(sys.argv) != 3:
         print("Usage: python data_prep.py [root] [sph2pipe]")
         sys.exit(1)

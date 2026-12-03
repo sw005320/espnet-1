@@ -62,8 +62,9 @@ for line in open(args.script):
         # utterance is reverberated using room impulse response
         if rir:
             preprocess = (
-                "wav-reverberate --print-args=false "
-                " --impulse-response={} - -".format(rir)
+                "wav-reverberate --print-args=false  --impulse-response={} - -".format(
+                    rir
+                )
             )
             wav_rxfilename = common.process_wav(wav, preprocess)
         else:

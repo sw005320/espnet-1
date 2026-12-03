@@ -93,7 +93,8 @@ def test_flags_copy_made_after_the_modification():
     ],
 )
 def test_ignores_default_copied_first(copy_line):
-    assert _errors(f"""
+    assert (
+        _errors(f"""
     import copy
     import copy as cp
     from copy import deepcopy
@@ -103,7 +104,9 @@ def test_ignores_default_copied_first(copy_line):
         {copy_line}
         params.update(a=1)
         params["b"] = 2
-    """) == []
+    """)
+        == []
+    )
 
 
 @pytest.mark.parametrize(
@@ -342,7 +345,8 @@ def test_flags_copy_name_bound_to_something_else(source):
 
 
 def test_accepts_copy_import_from_the_enclosing_function():
-    assert _errors("""
+    assert (
+        _errors("""
     def outer():
         from copy import deepcopy
 
@@ -350,4 +354,6 @@ def test_accepts_copy_import_from_the_enclosing_function():
             params = deepcopy(params)
             params.update(a=1)
         return f
-    """) == []
+    """)
+        == []
+    )

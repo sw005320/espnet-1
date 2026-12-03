@@ -62,7 +62,6 @@ def main(db_base, dataset, out_dir):
         open(os.path.join(out_dir, "utt2spk"), "w", encoding="utf-8") as f_utt2spk,
         open(os.path.join(out_dir, "wav.scp"), "w", encoding="utf-8") as f_wav,
     ):
-
         next(csv_file)  # Skip header line
         for line in csv_file:
             result = process_line(line, db_base, out_dir)
@@ -103,8 +102,7 @@ if __name__ == "__main__":
             f"<dataset> <valid-train|valid-dev|valid-test>"
         )
         print(
-            f"e.g. {sys.argv[0]} /export/data/cv_corpus_v1 cv-valid-train "
-            f"valid-train"
+            f"e.g. {sys.argv[0]} /export/data/cv_corpus_v1 cv-valid-train valid-train"
         )
         sys.exit(1)
 

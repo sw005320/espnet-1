@@ -25,7 +25,6 @@ def main(args):
     fs = glob.glob(os.path.join(src, "audio/*/*/*.flac"))
 
     for f in fs:
-
         utt_dir = "/".join(f.split("/")[-4:])
         lng, ch, utt = utt_dir.split("/")[-3:]  # language, channel, utterance
         utt_id = "/".join([lng, ch, utt.split(".")[0]])

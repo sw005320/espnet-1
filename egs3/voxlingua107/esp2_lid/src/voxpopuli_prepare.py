@@ -195,9 +195,14 @@ def main():
                         / session[:4]
                         / f"{session}_original.ogg"
                     )
-                    yield f"voxpopuli_{session}_{row['id_']}", _ISO3_CODES[
-                        language
-                    ], str(audio), start, end, None
+                    yield (
+                        f"voxpopuli_{session}_{row['id_']}",
+                        _ISO3_CODES[language],
+                        str(audio),
+                        start,
+                        end,
+                        None,
+                    )
 
         write_manifest(
             args.output_dir,

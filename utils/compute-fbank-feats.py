@@ -56,8 +56,7 @@ def get_parser():
         type=str,
         default="mat",
         choices=["mat", "hdf5"],
-        help="Specify the file format for output. "
-        '"mat" is the matrix format in kaldi',
+        help='Specify the file format for output. "mat" is the matrix format in kaldi',
     )
     parser.add_argument(
         "--compress", type=strtobool, default=False, help="Save in compressed format"
@@ -66,7 +65,7 @@ def get_parser():
         "--compression-method",
         type=int,
         default=2,
-        help="Specify the method(if mat) or " "gzip-level(if hdf5)",
+        help="Specify the method(if mat) or gzip-level(if hdf5)",
     )
     parser.add_argument("--verbose", "-V", default=0, type=int, help="Verbose option")
     parser.add_argument(
@@ -74,8 +73,7 @@ def get_parser():
         choices=[1, 16, 24, 32],
         type=int,
         default=None,
-        help="Give the bit depth of the PCM, "
-        "then normalizes data to scale in [-1,1]",
+        help="Give the bit depth of the PCM, then normalizes data to scale in [-1,1]",
     )
     parser.add_argument("rspecifier", type=str, help="WAV scp file")
     parser.add_argument(

@@ -147,9 +147,9 @@ class DeepSpeedTrainer:
 
         # Launch all async all_reduce operations (non-blocking)
         for key in stats:
-            assert isinstance(
-                stats[key], torch.Tensor
-            ), f"Expected tensor for stat '{key}', got {type(stats[key])}"
+            assert isinstance(stats[key], torch.Tensor), (
+                f"Expected tensor for stat '{key}', got {type(stats[key])}"
+            )
             handle = torch.distributed.all_reduce(
                 stats[key],
                 op=torch.distributed.ReduceOp.SUM,
@@ -166,7 +166,6 @@ class DeepSpeedTrainer:
     def run(self) -> None:
         """Main training loop."""
         while self.global_step < self.max_step:
-
             self.train()
 
             self.valid()

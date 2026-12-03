@@ -150,7 +150,9 @@ for x in dir_dict:
             else:
                 transcript_f.write("{} {}\n".format(uttid, "None"))
             utt2spk_f.write("{} {}\n".format(uttid, speaker))
-            wav_scp_f.write(f"{uttid} sox {os.path.join(root,wav)} -t wav -r 16k - |\n")
+            wav_scp_f.write(
+                f"{uttid} sox {os.path.join(root, wav)} -t wav -r 16k - |\n"
+            )
 
 print("Missing Entities", missing_ent)
 print("Missing Count", missing_count)

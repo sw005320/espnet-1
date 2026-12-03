@@ -108,9 +108,9 @@ class ESPnetS2STModel(AbsESPnetModel):
 
         # ASR error calculator
         if asr_decoder and src_vocab_size and (report_cer or report_wer):
-            assert (
-                src_token_list is not None
-            ), "Missing src_token_list, cannot add asr module to st model"
+            assert src_token_list is not None, (
+                "Missing src_token_list, cannot add asr module to st model"
+            )
             self.asr_error_calculator = ASRErrorCalculator(
                 src_token_list, sym_space, sym_blank, report_cer, report_wer
             )
@@ -125,9 +125,9 @@ class ESPnetS2STModel(AbsESPnetModel):
             ), "only support conformer or transformer-based encoder now"
 
         # synthesizer
-        assert (
-            "synthesis" in self.losses
-        ), "must have synthesis loss in the losses for S2ST"
+        assert "synthesis" in self.losses, (
+            "must have synthesis loss in the losses for S2ST"
+        )
 
     def forward(
         self,
@@ -385,14 +385,14 @@ class ESPnetS2STModel(AbsESPnetModel):
                     None,
                 )
 
-            assert (
-                self.aux_attention is not None
-            ), "must have aux attention in translatotron loss"
+            assert self.aux_attention is not None, (
+                "must have aux attention in translatotron loss"
+            )
 
             # NOTE(jiatong): tgt_text_lengths + 1 for <eos>
-            encoder_out_mask = (
-                ~make_pad_mask(encoder_out_lens).to(encoder_out.device).unsqueeze(1)
-            )
+            encoder_out_mask = ~make_pad_mask(encoder_out_lens).to(
+                encoder_out.device
+            ).unsqueeze(1)
             attention_out = self.aux_attention(
                 decoder_out, encoder_out, encoder_out, mask=encoder_out_mask
             )
@@ -585,9 +585,9 @@ class ESPnetS2STModel(AbsESPnetModel):
                 asr_ctc_loss, cer_asr_ctc = None, None
 
             # st decoder
-            assert (
-                self.st_decoder is not None and "tgt_attn" in self.losses
-            ), "st_decoder is necessary for unity-based model"
+            assert self.st_decoder is not None and "tgt_attn" in self.losses, (
+                "st_decoder is necessary for unity-based model"
+            )
             (
                 tgt_attn_loss,
                 acc_tgt_attn,
@@ -603,9 +603,9 @@ class ESPnetS2STModel(AbsESPnetModel):
             )
             loss_record.append(tgt_attn_loss * self.losses["tgt_attn"].weight)
 
-            assert (
-                self.unit_encoder is not None
-            ), "unit_encoder is necessary for unity-based model"
+            assert self.unit_encoder is not None, (
+                "unit_encoder is necessary for unity-based model"
+            )
 
             unit_encoder_out, unit_encoder_out_lengths, _ = self.unit_encoder(
                 decoder_out, tgt_text_lengths + 1
@@ -911,9 +911,9 @@ class ESPnetS2STModel(AbsESPnetModel):
         ys_in_pad, ys_out_pad = add_sos_eos(ys_pad, self.sos, self.eos, self.ignore_id)
         ys_in_lens = ys_pad_lens + 1
 
-        assert (
-            not return_hs or not return_all_hs
-        ), "cannot return both last hiddens or all hiddens"
+        assert not return_hs or not return_all_hs, (
+            "cannot return both last hiddens or all hiddens"
+        )
 
         # 1. Forward decoder
         (

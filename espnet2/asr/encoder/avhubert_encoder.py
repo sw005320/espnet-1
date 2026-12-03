@@ -160,8 +160,10 @@ class FairseqAVHubertEncoder(AbsEncoder):
             del ckpt
             model.load_state_dict(state)
         else:
-            logging.info("Training from scratch without \
-                         using pre-trained AV-HuBERT model")
+            logging.info(
+                "Training from scratch without \
+                         using pre-trained AV-HuBERT model"
+            )
 
         self.pretrained_params = copy.deepcopy(model.state_dict())
 
@@ -248,9 +250,7 @@ class FairseqAVHubertEncoder(AbsEncoder):
                     )  # B
                     noise_ind = start_ind.view(-1, 1) + torch.arange(
                         0, xs_pad.size(1)
-                    ).unsqueeze(0).repeat(
-                        xs_pad.size(0), 1
-                    )  # B,T
+                    ).unsqueeze(0).repeat(xs_pad.size(0), 1)  # B,T
                     noise_weight = (
                         torch.rand([xs_pad.size(0), 1, 1]).to(xs_pad.device)
                         * self.max_noise_weight
@@ -539,7 +539,7 @@ class AVHubertConfig:
     no_token_positional_embeddings: bool = field(
         default=False,
         metadata={
-            "help": "if set, disables positional embeddings " "(outside self attention)"
+            "help": "if set, disables positional embeddings (outside self attention)"
         },
     )
     decoder_dropout: float = field(
@@ -548,13 +548,13 @@ class AVHubertConfig:
     decoder_attention_dropout: float = field(
         default=0.1,
         metadata={
-            "help": "dropout probability for attention weights " "inside the decoder"
+            "help": "dropout probability for attention weights inside the decoder"
         },
     )
     decoder_activation_dropout: float = field(
         default=0.0,
         metadata={
-            "help": "dropout probability after activation in FFN " "inside the decoder"
+            "help": "dropout probability after activation in FFN inside the decoder"
         },
     )
     max_target_positions: int = field(

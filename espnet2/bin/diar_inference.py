@@ -102,8 +102,7 @@ class DiarizeSpeech:
             target = diar_model.s2t_model if enh_s2t_task else diar_model
             if not hasattr(target, "set_look_ahead"):
                 raise ValueError(
-                    f"look_ahead needs a diarization model, "
-                    f"not {type(target).__name__}"
+                    f"look_ahead needs a diarization model, not {type(target).__name__}"
                 )
             target.set_look_ahead(look_ahead)  # raises for other encoders
 

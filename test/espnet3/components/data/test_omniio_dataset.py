@@ -408,8 +408,7 @@ def test_null_length_rejected():
     """NULL lengths (e.g. after a LEFT JOIN) give an actionable error."""
     ds = OmniIODataset(
         query=(
-            "SELECT * FROM (VALUES ('a', 'x', 1), ('b', 'y', NULL)) "
-            "t(id, text, length)"
+            "SELECT * FROM (VALUES ('a', 'x', 1), ('b', 'y', NULL)) t(id, text, length)"
         ),
         fields={"text": "text"},
     )

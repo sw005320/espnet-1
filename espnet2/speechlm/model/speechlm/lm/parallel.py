@@ -697,9 +697,9 @@ def build_parallel_hf_class(model_hf_tag):
             self, input_ids=None, input_embeds=None, past_key_values=None, mask=None
         ):
 
-            assert (input_ids is None) != (
-                input_embeds is None
-            ), "Either input_ids or input_embeds should be None"
+            assert (input_ids is None) != (input_embeds is None), (
+                "Either input_ids or input_embeds should be None"
+            )
 
             if input_ids is not None:
                 assert input_ids.size(2) == self.num_stream

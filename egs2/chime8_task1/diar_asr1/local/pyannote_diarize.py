@@ -312,7 +312,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--sess_regex",
         type=str,
-        help="Regular expression to extract the session" " from audio filename.",
+        help="Regular expression to extract the session from audio filename.",
         metavar="STR",
         dest="sess_regex",
     )
@@ -354,8 +354,7 @@ if __name__ == "__main__":
         "--merge_closer",
         type=str,
         default="0.5",
-        help="Merge segments from same speakers that "
-        "are less than this value apart.",
+        help="Merge segments from same speakers that are less than this value apart.",
         metavar="STR",
         dest="merge_closer",
     )

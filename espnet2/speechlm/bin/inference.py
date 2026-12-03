@@ -61,13 +61,13 @@ def get_parser() -> argparse.ArgumentParser:
         "--test-unregistered-specifier",
         type=str,
         default=None,
-        help="Unregistered test data specifier " "(e.g., 'asr:librispeech:test.json')",
+        help="Unregistered test data specifier (e.g., 'asr:librispeech:test.json')",
     )
     parser.add_argument(
         "--test-registered-specifier",
         type=str,
         default=None,
-        help="Registered test data specifier " "(e.g., 'asr:librispeech')",
+        help="Registered test data specifier (e.g., 'asr:librispeech')",
     )
     parser.add_argument(
         "--num-workers",
@@ -211,7 +211,6 @@ def inference_worker(
     logger.info("Starting inference on data shard")
 
     for idx, sample in enumerate(test_iterator):
-
         sample = to_device(sample, "cuda", dtype=dtype)
         task, data_name, example_id = sample.pop("keys")[0]
 

@@ -24,6 +24,6 @@ def test_speechlm_in_registry():
 
 def test_all_values_are_subclass():
     for name, cls in _all_job_types.items():
-        assert issubclass(
-            cls, AbsJobTemplate
-        ), f"Registry entry '{name}' is not a subclass of AbsJobTemplate"
+        assert issubclass(cls, AbsJobTemplate), (
+            f"Registry entry '{name}' is not a subclass of AbsJobTemplate"
+        )

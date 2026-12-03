@@ -58,8 +58,9 @@ for line in open(args.script):
             data.append(silence)
             # utterance is reverberated using room impulse response
             preprocess = (
-                "wav-reverberate --print-args=false "
-                " --impulse-response={} - -".format(rir)
+                "wav-reverberate --print-args=false  --impulse-response={} - -".format(
+                    rir
+                )
             )
             if isinstance(utt, list):
                 rec, st, et = utt

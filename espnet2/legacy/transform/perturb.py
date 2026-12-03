@@ -60,7 +60,7 @@ class SpeedPerturbation(object):
     def __repr__(self):
         """Return string with details of class."""
         if self.utt2ratio is None:
-            return "{}(lower={}, upper={}, " "keep_length={}, res_type={})".format(
+            return "{}(lower={}, upper={}, keep_length={}, res_type={})".format(
                 self.__class__.__name__,
                 self.lower,
                 self.upper,
@@ -138,7 +138,7 @@ class BandpassPerturbation(object):
 
         if x_stft.ndim == 1:
             raise RuntimeError(
-                "Input in time-freq domain: " "(Time, Channel, Freq) or (Time, Freq)"
+                "Input in time-freq domain: (Time, Channel, Freq) or (Time, Freq)"
             )
 
         ratio = self.state.uniform(self.lower, self.upper)

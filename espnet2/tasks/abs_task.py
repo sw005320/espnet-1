@@ -1389,7 +1389,7 @@ class AbsTask(ABC):
             p = Path(sys.argv[0]).name
             print(file=sys.stderr)
             print(
-                f"{p}: error: the following arguments are required: " f"{required}",
+                f"{p}: error: the following arguments are required: {required}",
                 file=sys.stderr,
             )
             sys.exit(2)
@@ -1492,7 +1492,6 @@ class AbsTask(ABC):
             processes = []
             mp = torch.multiprocessing.get_context("spawn")
             for i in range(args.ngpu):
-
                 # Each process is assigned a file to write tracebacks to.  We
                 # use the file being non-empty to indicate an exception
                 # occurred (vs an expected shutdown).  Note: this previously
@@ -1652,7 +1651,7 @@ class AbsTask(ABC):
             output_dir.mkdir(parents=True, exist_ok=True)
             with (output_dir / "config.yaml").open("w", encoding="utf-8") as f:
                 logging.info(
-                    f'Saving the configuration in {output_dir / "config.yaml"}'
+                    f"Saving the configuration in {output_dir / 'config.yaml'}"
                 )
                 yaml_no_alias_safe_dump(vars(args), f, indent=4, sort_keys=False)
 

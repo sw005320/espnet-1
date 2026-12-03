@@ -548,9 +548,13 @@ def transcribe(
                 "Close this message once you have read it.",
                 duration=None,
             )
-            yield stream, gr.Textbox(visible=False), gr.Textbox(
-                visible=False
-            ), gr.Audio(visible=False), gr.Audio(visible=False)
+            yield (
+                stream,
+                gr.Textbox(visible=False),
+                gr.Textbox(visible=False),
+                gr.Audio(visible=False),
+                gr.Audio(visible=False),
+            )
             if upload_to_hub is not None:
                 api.upload_folder(
                     folder_path="flagged_data_points",
@@ -570,9 +574,13 @@ def transcribe(
             shutil.rmtree("flagged_data_points")
             os.mkdir("flagged_data_points")
             yield (stream, asr_output_str, text_str1, audio_output, audio_output1)
-            yield stream, gr.Textbox(visible=True), gr.Textbox(visible=True), gr.Audio(
-                visible=True
-            ), gr.Audio(visible=False)
+            yield (
+                stream,
+                gr.Textbox(visible=True),
+                gr.Textbox(visible=True),
+                gr.Audio(visible=True),
+                gr.Audio(visible=False),
+            )
 
     yield (stream, asr_output_str, text_str1, audio_output, audio_output1)
 
@@ -640,8 +648,7 @@ with gr.Blocks(
             with gr.Row():
                 feedback_btn = gr.Button(
                     value=(
-                        "Please provide your feedback "
-                        "after each system response below."
+                        "Please provide your feedback after each system response below."
                     ),
                     visible=True,
                     interactive=False,

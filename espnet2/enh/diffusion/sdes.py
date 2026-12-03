@@ -119,7 +119,7 @@ class SDE(abc.ABC):
                 sde_drift, sde_diffusion = sde_fn(x, t, *args)
                 score = score_model(x, t, *args)
                 score_drift = (
-                    -sde_diffusion[:, None, None, None] ** 2
+                    -(sde_diffusion[:, None, None, None] ** 2)
                     * score
                     * (0.5 if self.probability_flow else 1.0)
                 )

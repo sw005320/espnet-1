@@ -83,9 +83,7 @@ class MixITSolver(AbsLossWrapper):
                 for asm in all_assignments
             ],
             dim=0,
-        ).to(
-            inf_tensor.dtype
-        )  # (num_ref ^ num_inf, num_ref, num_inf)
+        ).to(inf_tensor.dtype)  # (num_ref ^ num_inf, num_ref, num_inf)
 
         # (num_ref ^ num_inf, batch, num_ref, seq_len, ...)
         if inf_tensor.dim() == 3:

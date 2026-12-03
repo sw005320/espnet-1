@@ -67,7 +67,7 @@ def _validate_config_roles(
         )
     if not config_roles:
         raise StageContractError(
-            f"{cls_name} stage {stage_name!r}: config must declare at least " "one role"
+            f"{cls_name} stage {stage_name!r}: config must declare at least one role"
         )
     if len(set(config_roles)) != len(config_roles):
         raise StageContractError(
@@ -153,8 +153,7 @@ def check_stage_contract(cls: type) -> None:
         _validate_config_roles(cls.__qualname__, spec.name, spec.config)
         if spec.log_dir is not None and not isinstance(spec.log_dir, str):
             raise StageContractError(
-                f"{cls.__qualname__} stage {spec.name!r}: log_dir must be a "
-                "str or None"
+                f"{cls.__qualname__} stage {spec.name!r}: log_dir must be a str or None"
             )
         if not callable(getattr(cls, spec.name, None)):
             raise StageContractError(

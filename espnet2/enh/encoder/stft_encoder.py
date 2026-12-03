@@ -146,9 +146,9 @@ class STFTEncoder(AbsEncoder):
             B, 1, F
         """
 
-        assert (
-            input.dim() == 2
-        ), "forward_streaming only support for single-channel input currently."
+        assert input.dim() == 2, (
+            "forward_streaming only support for single-channel input currently."
+        )
 
         windowed = self._apply_window_func(input)
 

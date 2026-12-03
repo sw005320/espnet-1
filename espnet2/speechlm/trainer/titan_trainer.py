@@ -567,7 +567,6 @@ class TitanTrainer:
         data_iter = iter(iterator)
 
         for _ in range(num_steps):
-
             iter_start = time.time()
             self.optimizer.zero_grad(set_to_none=True)
 

@@ -46,7 +46,7 @@ def agent_module(monkeypatch):
     utils = types.ModuleType("simuleval.utils")
     utils.entrypoint = lambda cls: cls
     moses = types.ModuleType("mosestokenizer")
-    moses.MosesDetokenizer = lambda lang: (lambda tokens: " ".join(tokens))
+    moses.MosesDetokenizer = lambda lang: lambda tokens: " ".join(tokens)
     for name, module in [
         ("simuleval", types.ModuleType("simuleval")),
         ("simuleval.agents", agents),

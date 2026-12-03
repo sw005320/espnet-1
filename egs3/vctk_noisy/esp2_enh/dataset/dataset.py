@@ -43,7 +43,7 @@ def _list_pairs(noisy_dir: Path, clean_dir: Path) -> list[tuple[str, Path, Path]
             clean_path = clean_dir / noisy_path.relative_to(noisy_dir)
         if not clean_path.is_file():
             raise FileNotFoundError(
-                f"Missing clean reference for {noisy_path}: " f"expected {clean_path}"
+                f"Missing clean reference for {noisy_path}: expected {clean_path}"
             )
         pairs.append((utt_id, noisy_path, clean_path))
     if not pairs:
@@ -97,12 +97,12 @@ class VCTKNoisyDataset(BaseDataset):
                 pairs = [p for p in pairs if _speaker_id(p[0]) in _VALID_SPEAKERS]
         else:
             raise ValueError(
-                f"Unknown split '{split}'. " "Expected one of: train, valid, test"
+                f"Unknown split '{split}'. Expected one of: train, valid, test"
             )
 
         if not pairs:
             raise RuntimeError(
-                f"No utterances left for split '{split}' under " f"{self.data_path}"
+                f"No utterances left for split '{split}' under {self.data_path}"
             )
         self._pairs = pairs
 

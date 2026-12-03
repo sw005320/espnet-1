@@ -48,9 +48,9 @@ class ESPnetDiffusionModel(ESPnetEnhancementModel):
         self.decoder = decoder
 
         # TODO(gituser): Extending the model to separation tasks.
-        assert (
-            num_spk == 1
-        ), "only enhancement models are supported now, num_spk must be 1"
+        assert num_spk == 1, (
+            "only enhancement models are supported now, num_spk must be 1"
+        )
         self.num_spk = num_spk
         self.normalize = normalize
 

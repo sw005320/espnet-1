@@ -23,7 +23,6 @@ def get_new_manifests(input_dir, output_filename):
     recordings = []
     supervisions = []
     for c_cut in segcuts.data:
-
         speaker = c_cut.supervisions[0].speaker
         gss_id = (
             f"{c_cut.recording_id}-{speaker}-"

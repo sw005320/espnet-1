@@ -89,8 +89,8 @@ if __name__ == "__main__":
     parser.add_argument("--spk", type=str, default=None, help="speaker list")
     parser.add_argument("--utt", type=str, default=None, help="utterance list")
     args = parser.parse_args()
-    assert not (
-        args.spk is not None and args.utt is not None
-    ), "Provide either speaker list or utterance list, not both."
+    assert not (args.spk is not None and args.utt is not None), (
+        "Provide either speaker list or utterance list, not both."
+    )
 
     sys.exit(main(args))

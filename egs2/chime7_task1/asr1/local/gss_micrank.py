@@ -99,9 +99,9 @@ class MicRanking(Dataset):
                 stop=int(start * fs) + int(duration * fs),
             )
             c_wav = torch.from_numpy(c_wav).float().unsqueeze(0)
-            assert (
-                c_wav.shape[0] == 1
-            ), "Input audio should be mono for channel selection in this script."
+            assert c_wav.shape[0] == 1, (
+                "Input audio should be mono for channel selection in this script."
+            )
 
             if len(to_tensor) > 0:
                 if c_wav.shape[-1] != to_tensor[0].shape[-1]:
@@ -139,9 +139,9 @@ class MicRanking(Dataset):
         )
 
         assert all_channels.ndim == 3
-        assert (
-            all_channels.shape[0] == 1
-        ), "If batch size is more than one here something went wrong."
+        assert all_channels.shape[0] == 1, (
+            "If batch size is more than one here something went wrong."
+        )
         with torch.inference_mode():
             c_scores = ranker(all_channels)
         c_scores = c_scores[0].numpy().tolist()
@@ -155,7 +155,7 @@ class MicRanking(Dataset):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        "We use this script to select a subset of" "microphones to feed to GSS."
+        "We use this script to select a subset ofmicrophones to feed to GSS."
     )
     parser.add_argument(
         "-r,--recordings",

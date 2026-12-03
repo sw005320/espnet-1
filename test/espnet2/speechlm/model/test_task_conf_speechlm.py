@@ -28,9 +28,9 @@ def test_all_roles_valid():
 def test_all_entries_in_supported():
     for task_name, template in SPEECHLM_TASK_CONFIGS.items():
         for role, entry in template:
-            assert (
-                entry in SUPPORTED_ENTRIES
-            ), f"Invalid entry '{entry}' in task '{task_name}'"
+            assert entry in SUPPORTED_ENTRIES, (
+                f"Invalid entry '{entry}' in task '{task_name}'"
+            )
 
 
 def test_task_consistency_with_task_configs():
@@ -38,9 +38,9 @@ def test_task_consistency_with_task_configs():
         template_entries = set(entry for role, entry in template)
         assert task_name in TASK_CONFIGS, f"Task '{task_name}' not in TASK_CONFIGS"
         config_entries = set(TASK_CONFIGS[task_name]["required_entries"])
-        assert (
-            template_entries == config_entries
-        ), f"Entries mismatch for task '{task_name}'"
+        assert template_entries == config_entries, (
+            f"Entries mismatch for task '{task_name}'"
+        )
 
 
 def test_validate_task_templates_no_error():

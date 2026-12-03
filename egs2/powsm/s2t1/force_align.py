@@ -71,9 +71,9 @@ def prepare_speech(speech, model, device):
         speech = torch.tensor(speech)
 
     if speech.dim() > 1:
-        assert (
-            speech.dim() == 2 and speech.size(1) == 1
-        ), f"Speech of size {speech.size()} is not supported"
+        assert speech.dim() == 2 and speech.size(1) == 1, (
+            f"Speech of size {speech.size()} is not supported"
+        )
         speech = speech.squeeze(1)
 
     speech_length = int(

@@ -588,9 +588,9 @@ if __name__ == "__main__":
         diarization_json_dir = args.diar_json
 
         assert os.path.exists(diarization_json_dir), (
-            "{} does not appear to exist"
-            "did you pass the argument "
-            "correctly ?".format(diarization_json_dir)
+            "{} does not appear to existdid you pass the argument correctly ?".format(
+                diarization_json_dir
+            )
         )
     else:
         diarization_json_dir = None
@@ -598,14 +598,14 @@ if __name__ == "__main__":
     if args.diar_json:
         diarization_json_dir = args.diar_json
         assert os.path.exists(diarization_json_dir), (
-            "{} does not appear to exist"
-            "did you pass the argument "
-            "correctly ?".format(diarization_json_dir)
+            "{} does not appear to existdid you pass the argument correctly ?".format(
+                diarization_json_dir
+            )
         )
     else:
         diarization_json_dir = None
     assert args.dset_name in ["chime6", "dipco", "mixer6"], (
-        "Datasets supported in this script " "are chime6, dipco and mixer6"
+        "Datasets supported in this script are chime6, dipco and mixer6"
     )
     assert args.dset_part in [
         "train",

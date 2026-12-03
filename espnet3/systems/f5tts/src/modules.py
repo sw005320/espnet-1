@@ -527,9 +527,9 @@ class AttnProcessor:
         attn_mask_enabled: bool = True,
     ):
         if attn_backend == "flash_attn":
-            assert is_package_available(
-                "flash_attn"
-            ), "Please install flash-attn first."
+            assert is_package_available("flash_attn"), (
+                "Please install flash-attn first."
+            )
         if attn_backend == "torch" and attn_mask_enabled:
             warnings.warn(
                 "attn_mask_enabled=True with attn_backend='torch' "
@@ -654,9 +654,9 @@ class JointAttnProcessor:
         attn_mask_enabled: bool = True,
     ):
         if attn_backend == "flash_attn":
-            assert is_package_available(
-                "flash_attn"
-            ), "Please install flash-attn first."
+            assert is_package_available("flash_attn"), (
+                "Please install flash-attn first."
+            )
         if attn_backend == "torch" and attn_mask_enabled:
             warnings.warn(
                 "attn_mask_enabled=True with attn_backend='torch' "

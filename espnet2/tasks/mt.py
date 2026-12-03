@@ -211,14 +211,14 @@ class MTTask(AbsTask):
             type=str,
             default="bpe",
             choices=["bpe", "char", "word", "phn", None],
-            help="The target text will be tokenized " "in the specified level token",
+            help="The target text will be tokenized in the specified level token",
         )
         group.add_argument(
             "--src_token_type",
             type=str_or_none,
             default="bpe",
             choices=["bpe", "char", "word", "phn", None],
-            help="The source text will be tokenized " "in the specified level token",
+            help="The source text will be tokenized in the specified level token",
         )
         group.add_argument(
             "--bpemodel",
@@ -273,7 +273,9 @@ class MTTask(AbsTask):
 
     @classmethod
     @typechecked
-    def build_collate_fn(cls, args: argparse.Namespace, train: bool) -> Callable[
+    def build_collate_fn(
+        cls, args: argparse.Namespace, train: bool
+    ) -> Callable[
         [Collection[Tuple[str, Dict[str, np.ndarray]]]],
         Tuple[List[str], Dict[str, torch.Tensor]],
     ]:

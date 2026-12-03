@@ -101,9 +101,9 @@ class ESPnetS2TCTCModel(AbsESPnetModel):
         self.is_encoder_whisper = "Whisper" in type(self.encoder).__name__
 
         if self.is_encoder_whisper:
-            assert (
-                self.frontend is None
-            ), "frontend should be None when using full Whisper model"
+            assert self.frontend is None, (
+                "frontend should be None when using full Whisper model"
+            )
 
     def encode(
         self,

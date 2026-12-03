@@ -45,8 +45,7 @@ def _validate_task_consistency():
         # Get required entries from TASK_CONFIGS
         if task_name not in TASK_CONFIGS:
             raise ValueError(
-                f"Task '{task_name}' in SPEECHLM_TASK_CONFIGS not "
-                f"found in TASK_CONFIGS"
+                f"Task '{task_name}' in SPEECHLM_TASK_CONFIGS not found in TASK_CONFIGS"
             )
 
         config_entries = set(TASK_CONFIGS[task_name]["required_entries"])

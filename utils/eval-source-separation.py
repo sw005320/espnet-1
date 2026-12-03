@@ -218,7 +218,7 @@ def get_parser():
         "--permutation",
         type=strtobool,
         default=True,
-        help="Compute all permutations or " "use the pair of input order",
+        help="Compute all permutations or use the pair of input order",
     )
 
     # About BSS Eval v4:
@@ -253,8 +253,7 @@ def main():
     logging.info(get_commandline_args())
     if len(args.reffiles) != len(args.enhfiles):
         raise RuntimeError(
-            "The number of ref files are different "
-            "from the enh files: {} != {}".format(
+            "The number of ref files are different from the enh files: {} != {}".format(
                 len(args.reffiles), len(args.enhfiles)
             )
         )

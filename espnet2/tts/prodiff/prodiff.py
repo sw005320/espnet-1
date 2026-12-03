@@ -654,7 +654,6 @@ class ProDiff(AbsTTS):
                 hs = hs + e_embs + p_embs
                 hs = self.length_regulator(hs, d_outs, alpha)  # (B, T_feats, adim)
             else:  # takes in ground truth durations for inference
-
                 d_outs = self.duration_predictor(hs, d_masks)
                 # use groundtruth in teacher Forcing
                 p_embs = self.pitch_embed(ps.transpose(1, 2)).transpose(1, 2)

@@ -154,8 +154,7 @@ def _locate_data_src(data_src: str) -> Any:
                     name=parent,
                 ) from None
             raise ModuleNotFoundError(
-                f"Cannot resolve data_src {data_src!r}: no module named "
-                f"{cause.name!r}",
+                f"Cannot resolve data_src {data_src!r}: no module named {cause.name!r}",
                 name=cause.name,
             ) from None
         if cause is None or isinstance(cause, AttributeError):
@@ -218,7 +217,6 @@ def load_dataset_module(
         # Local recipe mode: load <recipe_dir>/dataset/__init__.py directly.
         return _load_local_dataset_module(recipe_dir)
     if _is_tag(data_src):
-
         # Tag mode: "mini_an4/esp2_asr" -> "egs3.mini_an4.esp2_asr.dataset"
         return import_module(resolve_dataset_module_name(data_src))
 

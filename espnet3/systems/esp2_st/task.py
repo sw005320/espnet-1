@@ -371,7 +371,7 @@ class STTask(AbsTask):
                 "whisper_en",
                 "whisper_multilingual",
             ],
-            help="The target text will be tokenized " "in the specified level token",
+            help="The target text will be tokenized in the specified level token",
         )
         group.add_argument(
             "--src_token_type",
@@ -386,7 +386,7 @@ class STTask(AbsTask):
                 "whisper_en",
                 "whisper_multilingual",
             ],
-            help="The source text will be tokenized " "in the specified level token",
+            help="The source text will be tokenized in the specified level token",
         )
         group.add_argument(
             "--bpemodel",
@@ -490,7 +490,9 @@ class STTask(AbsTask):
 
     @classmethod
     @typechecked
-    def build_collate_fn(cls, args: argparse.Namespace, train: bool) -> Callable[
+    def build_collate_fn(
+        cls, args: argparse.Namespace, train: bool
+    ) -> Callable[
         [Collection[Tuple[str, Dict[str, np.ndarray]]]],
         Tuple[List[str], Dict[str, torch.Tensor]],
     ]:

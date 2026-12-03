@@ -12,7 +12,7 @@ try:
     from pydub import AudioSegment
 except ModuleNotFoundError:
     raise ModuleNotFoundError(
-        "pydub needed for audio segmentation" "use pip to install pydub"
+        "pydub needed for audio segmentationuse pip to install pydub"
     )
 from textgrid import TextGrid
 from tqdm import tqdm

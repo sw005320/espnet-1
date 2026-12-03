@@ -165,9 +165,9 @@ class ESPnetASRModel(AbsESPnetModel):
             # and threw an Exception in the multi-GPU experiment.
             # thanks Jeff Farris for pointing out the issue.
             if ctc_weight < 1.0:
-                assert (
-                    decoder is not None
-                ), "decoder should not be None when attention is used"
+                assert decoder is not None, (
+                    "decoder should not be None when attention is used"
+                )
             else:
                 decoder = None
                 logging.warning("Set decoder to none as ctc_weight==1.0")
@@ -199,9 +199,9 @@ class ESPnetASRModel(AbsESPnetModel):
             self.is_encoder_whisper = False
 
         if self.is_encoder_whisper:
-            assert (
-                self.frontend is None
-            ), "frontend should be None when using full Whisper model"
+            assert self.frontend is None, (
+                "frontend should be None when using full Whisper model"
+            )
 
         if lang_token_id != -1:
             self.lang_token_id = torch.tensor([[lang_token_id]])
@@ -408,7 +408,6 @@ class ESPnetASRModel(AbsESPnetModel):
         if self.encoder is None:
             encoder_out, encoder_out_lens = feats, feats_lengths
         else:
-
             if getattr(self.encoder, "interctc_use_conditioning", False) or getattr(
                 self.encoder, "ctc_trim", False
             ):

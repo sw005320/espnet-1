@@ -136,8 +136,10 @@ class ESPnetSDSModelInterface(AbsESPnetModel):
         if self.TTS_curr_name is not None:
             if option == self.TTS_curr_name:
                 return
-        yield gr.Textbox(visible=False), gr.Textbox(visible=False), gr.Audio(
-            visible=False
+        yield (
+            gr.Textbox(visible=False),
+            gr.Textbox(visible=False),
+            gr.Audio(visible=False),
         )
         self.TTS_curr_name = option
         tag = option
@@ -164,8 +166,10 @@ class ESPnetSDSModelInterface(AbsESPnetModel):
         if self.LLM_curr_name is not None:
             if option == self.LLM_curr_name:
                 return
-        yield gr.Textbox(visible=False), gr.Textbox(visible=False), gr.Audio(
-            visible=False
+        yield (
+            gr.Textbox(visible=False),
+            gr.Textbox(visible=False),
+            gr.Audio(visible=False),
         )
         self.LLM_curr_name = option
         self.LM_pipe = HuggingFaceLLM(access_token=self.access_token, tag=option)
@@ -194,8 +198,10 @@ class ESPnetSDSModelInterface(AbsESPnetModel):
         if self.ASR_curr_name is not None:
             if option == self.ASR_curr_name:
                 return
-        yield gr.Textbox(visible=False), gr.Textbox(visible=False), gr.Audio(
-            visible=False
+        yield (
+            gr.Textbox(visible=False),
+            gr.Textbox(visible=False),
+            gr.Audio(visible=False),
         )
         self.ASR_curr_name = option
         if option == "espnet/owsm_v3.1_ebf":

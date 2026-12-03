@@ -179,8 +179,7 @@ class NormEMAVectorQuantizer(nn.Module):
             self.register_buffer("cluster_size", torch.zeros(n_embed))
         if torch.distributed.is_available() and torch.distributed.is_initialized():
             logging.info(
-                "ddp is enabled, use ddp_reduce to sync "
-                "the cluster_size for each gpu!"
+                "ddp is enabled, use ddp_reduce to sync the cluster_size for each gpu!"
             )
             self.all_reduce_fn = torch.distributed.all_reduce
         else:
@@ -309,7 +308,6 @@ class EmbeddingEMA(nn.Module):
 
 
 class BeatsTokenizerPretrainingPredictor(nn.Module):
-
     def __init__(self, tokenizer_config: Optional[Dict] = None):
         super().__init__()
         tokenizer_config = BeatsTokenizerConfig(tokenizer_config)
@@ -344,9 +342,11 @@ class BeatsTokenizerPretrainingPredictor(nn.Module):
         if tokenizer_config.relative_position_embedding:
             for i in range(1, tokenizer_config.decoder_layers):
                 del self.decoder_blocks[i].self_attn.relative_attention_bias
-                self.decoder_blocks[i].self_attn.relative_attention_bias = (
-                    self.decoder_blocks[0].self_attn.relative_attention_bias
-                )
+                self.decoder_blocks[
+                    i
+                ].self_attn.relative_attention_bias = self.decoder_blocks[
+                    0
+                ].self_attn.relative_attention_bias
         self.initialize(tokenizer_config)
 
     def initialize(self, config):

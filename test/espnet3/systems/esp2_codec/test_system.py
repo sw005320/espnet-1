@@ -112,8 +112,9 @@ def test_build_trainer_uses_gan_path_for_gan_model(tmp_path, monkeypatch):
     monkeypatch.setattr(
         sysmod,
         "build_gan_trainer",
-        lambda config, model: built.setdefault("args", (config, model))
-        and "gan_trainer",
+        lambda config, model: (
+            built.setdefault("args", (config, model)) and "gan_trainer"
+        ),
     )
     system = ESP2CodecSystem(training_config=cfg)
     assert system._build_trainer() == "gan_trainer"

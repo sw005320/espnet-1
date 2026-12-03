@@ -24,7 +24,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     utt2dur = {}
-    with ReadHelper(f'scp:{str(args.data_dir / "wav.scp")}') as reader:
+    with ReadHelper(f"scp:{str(args.data_dir / 'wav.scp')}") as reader:
         for key, (rate, numpy_array) in reader:
             utt2dur[key] = numpy_array.shape[-1] / rate
 

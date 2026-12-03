@@ -112,11 +112,12 @@ class RWKVDecoder(AbsDecoder):
         """
         batch, length = labels.size()
 
-        assert (
-            length <= self.context_size
-        ), "Context size is too short for current length: %d versus %d" % (
-            length,
-            self.context_size,
+        assert length <= self.context_size, (
+            "Context size is too short for current length: %d versus %d"
+            % (
+                length,
+                self.context_size,
+            )
         )
 
         x = self.embed_norm(self.embed(labels))

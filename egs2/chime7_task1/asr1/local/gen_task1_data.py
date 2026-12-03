@@ -71,9 +71,7 @@ def chime6_norm_scoring(txt):
 # normalization below will be used when we score your submissions.
 def chime7_norm_scoring(txt):
     return jiwer_chime7_scoring(
-        jiwer_chime6_scoring(
-            normalize_text_chime6(txt, normalize="kaldi")
-        )  # noqa: E731
+        jiwer_chime6_scoring(normalize_text_chime6(txt, normalize="kaldi"))  # noqa: E731
     )  # noqa: E731
 
 

@@ -145,7 +145,6 @@ def calculate_stats_testing_internal_(
 
     # Class-wise statistics
     for k in range(classes_num):
-
         # Average precision
         avg_precision = metrics.average_precision_score(
             target[:, k], output[:, k], average=None

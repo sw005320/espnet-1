@@ -59,7 +59,7 @@ def build_tokenizer(
             centroids = tokenizer_state["quantizer.centroids"]
         except KeyError as error:
             raise RuntimeError(
-                "No tokenizer.quantizer.centroids parameter found in " f"{model_file}"
+                f"No tokenizer.quantizer.centroids parameter found in {model_file}"
             ) from error
         quantizer_conf.pop("centroid_path", None)
         quantizer = quantizer_class(centroids=centroids, **quantizer_conf)

@@ -10,7 +10,7 @@ def parser():
         "--dump_dir",
         type=str,
         required=True,
-        help="Directory of the dump dir, " "like /path/to/espnet/egs2/lid/lid1/dump",
+        help="Directory of the dump dir, like /path/to/espnet/egs2/lid/lid1/dump",
     )
 
     parser.add_argument(

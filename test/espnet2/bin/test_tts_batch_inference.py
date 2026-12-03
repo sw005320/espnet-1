@@ -107,8 +107,7 @@ def test_batch_call_vs_single_call(fastspeech2_config_file):
     assert "feat_gen" in batch_output, "feat_gen should be in batch output"
     assert isinstance(batch_output["feat_gen"], list), "feat_gen should be a list"
     assert len(batch_output["feat_gen"]) == len(test_sentences), (
-        f"Expected {len(test_sentences)} outputs, "
-        f"got {len(batch_output['feat_gen'])}"
+        f"Expected {len(test_sentences)} outputs, got {len(batch_output['feat_gen'])}"
     )
 
     # ===== Run single inference for each sentence =====
@@ -182,8 +181,8 @@ def test_batch_call_with_different_lengths(fastspeech2_config_file):
 
     # Generally, longer input should produce longer output
     # (though not strictly monotonic due to phoneme mapping)
-    assert (
-        lengths[0] < lengths[2]
-    ), "Shortest input should produce shorter output than longest"
+    assert lengths[0] < lengths[2], (
+        "Shortest input should produce shorter output than longest"
+    )
 
     print("✓ Variable length batch inference test passed!")

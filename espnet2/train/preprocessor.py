@@ -752,14 +752,14 @@ class CommonPreprocessor_multi(CommonPreprocessor):
 
         self.speaker_change_symbol = speaker_change_symbol
         if speaker_change_symbol is not None:
-            assert (
-                len(self.text_name) == 1
-            ), "SOT model with speaker_change_symbol only support single text input."
+            assert len(self.text_name) == 1, (
+                "SOT model with speaker_change_symbol only support single text input."
+            )
 
             if bpemodel in ["whisper_en", "whisper_multilingual"]:
-                assert (
-                    len(speaker_change_symbol) == 1
-                ), "Currently, Whisper SOT only supports one SC token"
+                assert len(speaker_change_symbol) == 1, (
+                    "Currently, Whisper SOT only supports one SC token"
+                )
                 speaker_change_symbol = speaker_change_symbol[0]
                 self.tokenizer = OpenAIWhisperTokenizer(
                     model_type=bpemodel,
@@ -868,9 +868,9 @@ class MutliTokenizerCommonPreprocessor(CommonPreprocessor):
             data_aug_prob=data_aug_prob,
         )
 
-        assert (
-            len(token_type) == len(token_list) == len(bpemodel) == len(text_name)
-        ), "token_type, token_list, bpemodel, or processing text_name mismatched"
+        assert len(token_type) == len(token_list) == len(bpemodel) == len(text_name), (
+            "token_type, token_list, bpemodel, or processing text_name mismatched"
+        )
         self.num_tokenizer = len(token_type)
         self.tokenizer = []
         self.token_id_converter = []
@@ -966,9 +966,9 @@ class DynamicMixingPreprocessor(AbsPreprocessor):
             self.mixture_source_name = mixture_source_name
 
         self.sources = {}
-        assert (
-            source_scp is not None
-        ), f"Please pass `source_scp` to {type(self).__name__}"
+        assert source_scp is not None, (
+            f"Please pass `source_scp` to {type(self).__name__}"
+        )
         with open(source_scp, "r", encoding="utf-8") as f:
             for line in f:
                 sps = line.strip().split(None, 1)
@@ -1077,9 +1077,9 @@ class DynamicMixingPreprocessor(AbsPreprocessor):
         self, uid: str, data: Dict[str, Union[str, np.ndarray]]
     ) -> Dict[str, np.ndarray]:
         # TODO(Chenda): need to test for multi-channel data.
-        assert (
-            len(data[self.mixture_source_name].shape) == 1
-        ), "Multi-channel input has not been tested"
+        assert len(data[self.mixture_source_name].shape) == 1, (
+            "Multi-channel input has not been tested"
+        )
 
         # Add the category information (an integer) to `data`
         if not self.categories and "category" in data:
@@ -3066,7 +3066,6 @@ class UniversaProcessor(AbsPreprocessor):
     def _audio_process(self, data: Dict[str, Any]) -> Dict[str, Any]:
         for name in [self.audio_name, self.ref_audio_name]:
             if name in data:
-
                 # NOTE(jiatong): an empty silence audio for None audio
                 audio = data[name]
                 if audio is None and name == self.ref_audio_name:

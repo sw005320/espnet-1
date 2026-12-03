@@ -706,8 +706,7 @@ def check_checkout_credentials() -> list:
                 if (step.get("with") or {}).get("persist-credentials") is False:
                     continue
                 problems.append(
-                    f"{path.name}: {name}: checkout without "
-                    "persist-credentials: false"
+                    f"{path.name}: {name}: checkout without persist-credentials: false"
                 )
     return problems
 

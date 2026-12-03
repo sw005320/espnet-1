@@ -85,16 +85,16 @@ class VADScpWriter:
         self.data = {}
 
     def __setitem__(self, key: str, value):
-        assert (
-            key not in self.data.keys()
-        ), "found duplicate key (key: {}) in your vad values".format(key)
+        assert key not in self.data.keys(), (
+            "found duplicate key (key: {}) in your vad values".format(key)
+        )
         assert isinstance(value, List), type(value)
 
         output_str = []
         for v in value:
-            assert (
-                len(v) == 2
-            ), "each vad tuple should contains exact the start time and end time"
+            assert len(v) == 2, (
+                "each vad tuple should contains exact the start time and end time"
+            )
             output_str.append("{:.4f}:{:.4f}".format(v[0], v[1]))
         output_str = " ".join(output_str)
 

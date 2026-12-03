@@ -94,9 +94,7 @@ class ChnAttnStatPooling(AbsPooling):
             # Apply padding mask
             padding_mask = torch.arange(T).expand(x.size(0), T).to(
                 x.device
-            ) >= feat_lengths.unsqueeze(
-                1
-            )  # (batch_size, seq_len)
+            ) >= feat_lengths.unsqueeze(1)  # (batch_size, seq_len)
             w = w.masked_fill(padding_mask.unsqueeze(1), torch.finfo(w.dtype).min)
         w = self.softmax(w)
 

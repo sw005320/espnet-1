@@ -56,9 +56,12 @@ class ConvInput(torch.nn.Module):
             )
         else:
             (
-                self.conv_kernel2,
-                self.conv_stride2,
-            ), output_proj = get_convinput_module_parameters(
+                (
+                    self.conv_kernel2,
+                    self.conv_stride2,
+                ),
+                output_proj,
+            ) = get_convinput_module_parameters(
                 input_size, conv_size, subsampling_factor, is_vgg=False
             )
 

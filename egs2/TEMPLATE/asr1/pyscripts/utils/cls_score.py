@@ -24,9 +24,9 @@ def read_score_file(filename, n_classes):
         for line in f:
             line = line.strip().split()
             score_arr = np.array([float(x.strip()) for x in line[1:]])
-            assert (
-                len(score_arr) == n_classes
-            ), "Number of scores do not match number of classes. "
+            assert len(score_arr) == n_classes, (
+                "Number of scores do not match number of classes. "
+            )
             "Please ensure output_all_probabilities is set to true during inference."
             data[line[0].strip()] = score_arr
     return data
@@ -56,7 +56,6 @@ def calculate_multilabel_stats(output, target):
     acc = metrics.accuracy_score(np.argmax(target, 1), np.argmax(output, 1))
     # Class-wise statistics
     for k in range(classes_num):
-
         # Average precision
         avg_precision = metrics.average_precision_score(
             target[:, k], output[:, k], average=None

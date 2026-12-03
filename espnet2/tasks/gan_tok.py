@@ -148,7 +148,9 @@ class GANSpeechTokenizerTask(AbsTask):
 
     @classmethod
     @typechecked
-    def build_collate_fn(cls, args: argparse.Namespace, train: bool) -> Callable[
+    def build_collate_fn(
+        cls, args: argparse.Namespace, train: bool
+    ) -> Callable[
         [Collection[Tuple[str, Dict[str, np.ndarray]]]],
         Tuple[List[str], Dict[str, torch.Tensor]],
     ]:
@@ -260,8 +262,7 @@ class GANSpeechTokenizerTask(AbsTask):
         )
         if reconstruction_weight == 0.0 and args.skip_discriminator_prob != 1.0:
             raise ValueError(
-                "skip_discriminator_prob must be 1.0 when "
-                "reconstruction_weight is 0.0"
+                "skip_discriminator_prob must be 1.0 when reconstruction_weight is 0.0"
             )
 
         token_list = cls._load_token_list(args.token_list)

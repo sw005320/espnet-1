@@ -289,10 +289,9 @@ def test_speech_to_text_loader_builds_the_native_backend(monkeypatch):
 
     seen = []
     backend = types.SimpleNamespace(
-        from_pretrained=lambda model_tag, **kw: seen.append(
-            {"model_tag": model_tag, **kw}
+        from_pretrained=lambda model_tag, **kw: (
+            seen.append({"model_tag": model_tag, **kw}) or "model"
         )
-        or "model"
     )
     module = types.ModuleType("espnet2.bin.s2t_inference")
     module.Speech2Text = backend

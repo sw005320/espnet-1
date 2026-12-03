@@ -16,6 +16,7 @@ for line in glob.glob("{}/*.wav".format(sys.argv[1])):
     fname = os.path.basename(line.strip())
 
     print(
-        "--noise-id {} --noise-type point-source "
-        "--bg-fg-type foreground {}".format(fname, line.strip())
+        "--noise-id {} --noise-type point-source --bg-fg-type foreground {}".format(
+            fname, line.strip()
+        )
     )

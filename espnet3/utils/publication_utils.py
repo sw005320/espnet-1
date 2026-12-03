@@ -725,8 +725,7 @@ def pack_model(
             except ValueError:
                 repo = context.get("usage_repo") or context.get("hf_repo")
                 context["usage_model_args"] = (
-                    f'{json.dumps(str(repo or "<your-hf-repo>"))}, '
-                    "trust_user_code=True"
+                    f"{json.dumps(str(repo or '<your-hf-repo>'))}, trust_user_code=True"
                 )
         else:
             logger.warning(

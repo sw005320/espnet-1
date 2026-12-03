@@ -43,7 +43,7 @@ def get_parser():
         "--compression-method",
         type=int,
         default=2,
-        help="Specify the method(if mat) or " "gzip-level(if hdf5)",
+        help="Specify the method(if mat) or gzip-level(if hdf5)",
     )
     parser.add_argument(
         "--preprocess-conf",

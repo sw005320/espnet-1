@@ -58,12 +58,12 @@ class ESPnetGANSVSModel(AbsGANESPnetModel):
         self.energy_normalize = energy_normalize
         self.svs = svs
         self.postfrontend = postfrontend
-        assert hasattr(
-            svs, "generator"
-        ), "generator module must be registered as svs.generator"
-        assert hasattr(
-            svs, "discriminator"
-        ), "discriminator module must be registered as svs.discriminator"
+        assert hasattr(svs, "generator"), (
+            "generator module must be registered as svs.generator"
+        )
+        assert hasattr(svs, "discriminator"), (
+            "discriminator module must be registered as svs.discriminator"
+        )
 
     def forward(
         self,

@@ -39,21 +39,21 @@ class ESPnetGANTTSModel(AbsGANESPnetModel):
         self.energy_extract = energy_extract
         self.energy_normalize = energy_normalize
         self.tts = tts
-        assert hasattr(
-            tts, "generator"
-        ), "generator module must be registered as tts.generator"
-        assert hasattr(
-            tts, "discriminator"
-        ), "discriminator module must be registered as tts.discriminator"
+        assert hasattr(tts, "generator"), (
+            "generator module must be registered as tts.generator"
+        )
+        assert hasattr(tts, "discriminator"), (
+            "discriminator module must be registered as tts.discriminator"
+        )
 
         if feats_extract is not None:
             if hasattr(tts.generator, "vocoder"):
                 upsample_factor = tts.generator["vocoder"].upsample_factor
             else:
                 upsample_factor = tts.generator.upsample_factor
-            assert (
-                feats_extract.get_parameters()["n_shift"] == upsample_factor
-            ), "n_shift must be equal to upsample_factor"
+            assert feats_extract.get_parameters()["n_shift"] == upsample_factor, (
+                "n_shift must be equal to upsample_factor"
+            )
 
     def forward(
         self,

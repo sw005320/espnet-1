@@ -211,8 +211,7 @@ class Ying(AbsFeatsExtract):
             [
                 x[
                     i,
-                    yin_start
-                    + scope_shift[i] : yin_start
+                    yin_start + scope_shift[i] : yin_start
                     + self.yin_scope
                     + scope_shift[i],
                     :,

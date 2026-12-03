@@ -157,7 +157,7 @@ def prepare_all(
             wav2utts = parse_data(data_path, lang, dataset)
             for wav_name, utts in wav2utts.items():
                 wav_id = (
-                    f"ted_{int(wav_name[:-len('.wav')][len('ted_'):]):05d}_en_{lang}"
+                    f"ted_{int(wav_name[: -len('.wav')][len('ted_') :]):05d}_en_{lang}"
                 )
                 long_utts = prepare_single(utts, wav_id, max_sec, resolution)
                 if long_utts:

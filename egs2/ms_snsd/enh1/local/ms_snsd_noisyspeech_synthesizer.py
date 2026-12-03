@@ -71,7 +71,6 @@ def main(cfg):
             clean = clean
 
         else:
-
             while len(clean) <= audio_length:
                 idx_s = idx_s + 1
                 if idx_s >= np.size(cleanfilenames) - 1:
@@ -87,7 +86,6 @@ def main(cfg):
             noise = noise[0 : len(clean)]
 
         else:
-
             while len(noise) <= len(clean):
                 idx_n = idx_n + 1
                 if idx_n >= np.size(noisefilenames) - 1:

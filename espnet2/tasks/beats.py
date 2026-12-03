@@ -110,7 +110,9 @@ class BeatsTask(AbsTask):
 
     @classmethod
     @typechecked
-    def build_collate_fn(cls, args: argparse.Namespace, train: bool) -> Callable[
+    def build_collate_fn(
+        cls, args: argparse.Namespace, train: bool
+    ) -> Callable[
         [Collection[Tuple[str, Dict[str, np.ndarray]]]],
         Tuple[List[str], Dict[str, torch.Tensor]],
     ]:
@@ -173,9 +175,9 @@ class BeatsTask(AbsTask):
         # 2. Encoder and Decoder
         encoder_class = encoder_choices.get_class(args.encoder)
 
-        assert (
-            pretraining_model == "beats"
-        ), f"Model should be beats: {pretraining_model}"
+        assert pretraining_model == "beats", (
+            f"Model should be beats: {pretraining_model}"
+        )
         config = args.encoder_conf.pop("beats_config", None)
         encoder = encoder_class(
             input_size=input_size,
@@ -196,7 +198,6 @@ class BeatsTask(AbsTask):
 
 
 class BeatsTokenizerTask(BeatsTask):
-
     @classmethod
     def add_task_arguments(cls, parser: argparse.ArgumentParser):
         BeatsTask.add_task_arguments(parser)
@@ -239,9 +240,9 @@ class BeatsTokenizerTask(BeatsTask):
     @classmethod
     @typechecked
     def build_model(cls, args: argparse.Namespace) -> BeatsTokenizerPretrainModel:
-        assert (
-            args.beats_teacher_ckpt_path
-        ), "Teacher checkpoint path is required for tokenizer pretraining."
+        assert args.beats_teacher_ckpt_path, (
+            "Teacher checkpoint path is required for tokenizer pretraining."
+        )
 
         encoder = BeatsTokenizer(**args.encoder_conf)
         predictor = BeatsTokenizerPretrainingPredictor(

@@ -602,9 +602,9 @@ def get_parser():
 
 
 def main(cmd=None):
-    assert (
-        k2 is not None
-    ), "k2/icefall is not installed, please follow 'tools/installers' to install"
+    assert k2 is not None, (
+        "k2/icefall is not installed, please follow 'tools/installers' to install"
+    )
     print(get_commandline_args(), file=sys.stderr)
     parser = get_parser()
     args = parser.parse_args(cmd)

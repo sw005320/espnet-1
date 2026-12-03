@@ -374,14 +374,14 @@ class S2STTask(STTask):
             type=str,
             default="bpe",
             choices=["bpe", "char", "word", "phn"],
-            help="The target text will be tokenized " "in the specified level token",
+            help="The target text will be tokenized in the specified level token",
         )
         group.add_argument(
             "--src_token_type",
             type=str,
             default="bpe",
             choices=["bpe", "char", "word", "phn", "none"],
-            help="The source text will be tokenized " "in the specified level token",
+            help="The source text will be tokenized in the specified level token",
         )
         group.add_argument(
             "--tgt_bpemodel",
@@ -448,7 +448,9 @@ class S2STTask(STTask):
 
     @classmethod
     @typechecked
-    def build_collate_fn(cls, args: argparse.Namespace, train: bool) -> Callable[
+    def build_collate_fn(
+        cls, args: argparse.Namespace, train: bool
+    ) -> Callable[
         [Collection[Tuple[str, Dict[str, np.ndarray]]]],
         Tuple[List[str], Dict[str, torch.Tensor]],
     ]:
@@ -607,9 +609,9 @@ class S2STTask(STTask):
             output_size = tgt_feats_extract.output_size()
         else:
             # NOTE(jiatong): discrete unit cases
-            assert (
-                unit_vocab_size is not None
-            ), "need a discrete unit token list for non-spectrograms target speech"
+            assert unit_vocab_size is not None, (
+                "need a discrete unit token list for non-spectrograms target speech"
+            )
             output_size = unit_vocab_size
             tgt_feats_extract = None
 

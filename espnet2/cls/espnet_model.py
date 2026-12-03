@@ -124,9 +124,9 @@ class ESPnetClassificationModel(AbsESPnetModel):
             lsm_weight=self.lsm_weight if self.training else 0.0,
         )
         if self.training and self.mixup_augmentation:
-            assert (
-                self.classification_type == "multi-label"
-            ), "Mixup is only for multi-label classification"
+            assert self.classification_type == "multi-label", (
+                "Mixup is only for multi-label classification"
+            )
             if speech_lengths.min() != speech_lengths.max():
                 logger.warning(
                     "Mixup is not recommended for variable length input. "
@@ -308,9 +308,9 @@ def label_to_onehot(
         assert label_lengths.max() == 1, "Only one label per sample"
         return F.one_hot(label.squeeze(-1), vocab_size).float()
     elif classification_type == "multi-label":
-        assert (
-            label_lengths.min() == label_lengths.max() or label.min() == -1
-        ), "Pad value should be -1"
+        assert label_lengths.min() == label_lengths.max() or label.min() == -1, (
+            "Pad value should be -1"
+        )
         label = label.masked_fill(label == -1, vocab_size)
         onehot = F.one_hot(label.view(-1), vocab_size + 1)
         onehot = onehot[:, :-1]  # Remove dummy column

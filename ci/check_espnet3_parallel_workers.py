@@ -180,8 +180,7 @@ def check_stats(serial: Path, parallel: Path) -> list[str]:
                     )
                     if not same:
                         failures.append(
-                            f"{mode}/{name}[{key}]: differs between one and two "
-                            "workers"
+                            f"{mode}/{name}[{key}]: differs between one and two workers"
                         )
         unfinished = _unfinished_shards(b)
         if unfinished:

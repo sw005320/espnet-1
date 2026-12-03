@@ -245,9 +245,9 @@ class FaSNet_base(nn.Module):
         """
 
         assert ref.size(1) == target.size(1), "Inputs should have same length."
-        assert ref.size(2) >= target.size(
-            2
-        ), "Reference input should be no smaller than the target input."
+        assert ref.size(2) >= target.size(2), (
+            "Reference input should be no smaller than the target input."
+        )
 
         seq_length = ref.size(1)
 

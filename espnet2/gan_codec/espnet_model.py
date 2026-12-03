@@ -23,12 +23,12 @@ class ESPnetGANCodecModel(AbsGANESPnetModel):
         """Initialize ESPnetGANCodecModel module."""
         super().__init__()
         self.codec = codec
-        assert hasattr(
-            codec, "generator"
-        ), "generator module must be registered as codec.generator"
-        assert hasattr(
-            codec, "discriminator"
-        ), "discriminator module must be registered as codec.discriminator"
+        assert hasattr(codec, "generator"), (
+            "generator module must be registered as codec.generator"
+        )
+        assert hasattr(codec, "discriminator"), (
+            "discriminator module must be registered as codec.discriminator"
+        )
 
     def meta_info(self) -> Dict[str, Any]:
         """Return meta information of the codec."""

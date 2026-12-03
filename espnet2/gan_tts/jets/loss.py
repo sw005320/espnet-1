@@ -145,9 +145,7 @@ class ForwardSumLoss(torch.nn.Module):
             target_seq = torch.arange(1, ilens[bidx] + 1).unsqueeze(0)
             cur_log_p_attn_pd = log_p_attn_pd[
                 bidx, : olens[bidx], : ilens[bidx] + 1
-            ].unsqueeze(
-                1
-            )  # (T_feats,1,T_text+1)
+            ].unsqueeze(1)  # (T_feats,1,T_text+1)
             cur_log_p_attn_pd = F.log_softmax(cur_log_p_attn_pd, dim=-1)
             loss += F.ctc_loss(
                 log_probs=cur_log_p_attn_pd,

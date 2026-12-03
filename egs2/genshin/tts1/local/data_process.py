@@ -219,9 +219,7 @@ def process_audio_file(args) -> tuple:
             try:
                 os.remove(file_path)
                 os.remove(file_path.replace(".wav", ".lab"))
-                msg = (
-                    f"Removed short audio: {file_path} " f"(duration: {duration:.2f}s)"
-                )
+                msg = f"Removed short audio: {file_path} (duration: {duration:.2f}s)"
                 print(msg)
             except Exception as e:
                 print(f"Error removing {file_path}: {str(e)}")

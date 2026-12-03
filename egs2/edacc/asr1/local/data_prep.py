@@ -125,7 +125,6 @@ def generate_data_files(
 
 
 if __name__ == "__main__":
-
     if len(sys.argv) != 4:
         print(
             "Usage: python data_prep.py [edacc download directory]"

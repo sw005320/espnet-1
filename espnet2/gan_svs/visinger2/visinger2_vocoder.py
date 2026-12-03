@@ -30,7 +30,6 @@ from espnet2.gan_tts.hifigan.residual_block import ResidualBlock
 
 
 class VISinger2VocoderGenerator(torch.nn.Module):
-
     @typechecked
     def __init__(
         self,

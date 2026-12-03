@@ -86,8 +86,7 @@ def validate_and_process_messages(
                 audio_data = audio_data.T
             else:
                 raise ValueError(
-                    f"Unexpected audio shape at index {i} for {key}: "
-                    f"{audio_data.shape}"
+                    f"Unexpected audio shape at index {i} for {key}: {audio_data.shape}"
                 )
 
             processed_content = (audio_data, sample_rate)
@@ -100,7 +99,6 @@ def validate_and_process_messages(
 
 
 class DialogueReader:
-
     def __init__(self, dialogue_file: str, valid_ids: Optional[List[str]] = None):
         self.dialogues = {}
 

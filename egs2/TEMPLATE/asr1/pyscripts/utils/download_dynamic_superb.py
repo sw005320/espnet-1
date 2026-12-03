@@ -94,9 +94,9 @@ def main():
             curr_sr = example[audio_key]["sampling_rate"]
             if sampling_rate is None:
                 sampling_rate = curr_sr
-            assert (
-                sampling_rate == curr_sr
-            ), f"Sampling rate mismatch: {sampling_rate} != {curr_sr}"
+            assert sampling_rate == curr_sr, (
+                f"Sampling rate mismatch: {sampling_rate} != {curr_sr}"
+            )
             audio_inputs.append(audio)
             audio_idx = audio_idx + 1
             audio_key = f"audio{audio_idx}"
