@@ -78,7 +78,9 @@ A packed model loads without the recipe:
 ```python
 from espnet3.publication import InferenceModel
 
-model = InferenceModel.from_packed("exp/training/model_pack")  # or .from_pretrained(tag)
+model = InferenceModel.from_packed(
+    "exp/training/model_pack"
+)  # or .from_pretrained(tag)
 output = model(
     {
         "text": "The text to synthesize.",

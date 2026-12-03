@@ -327,7 +327,9 @@ class SpectrogramKind(Kind):
 
 
 register_kind("spectrogram", SpectrogramKind())
-register_normalizer("normalize_db", lambda spec: 20 * np.log10(np.clip(spec, 1e-5, None)))
+register_normalizer(
+    "normalize_db", lambda spec: 20 * np.log10(np.clip(spec, 1e-5, None))
+)
 ```
 
 ```yaml

@@ -79,13 +79,13 @@ from espnet2.bin.s2t_inference import Speech2Text
 s2t = Speech2Text.from_pretrained(
     "espnet/owsm_ctc_v3.1_1B",
     device="cuda",
-    use_flash_attn=False,   # set to True for better efficiency if flash attn is installed and dtype is float16 or bfloat16
-    lang_sym='<eng>',
-    task_sym='<asr>',
+    use_flash_attn=False,  # set to True for better efficiency if flash attn is installed and dtype is float16 or bfloat16
+    lang_sym="<eng>",
+    task_sym="<asr>",
 )
 
 segments = s2t.decode_long(
-    "audio.wav",    # a single audio (path or 1-D array/tensor) as input
+    "audio.wav",  # a single audio (path or 1-D array/tensor) as input
     batch_size=16,
     context_len_in_secs=4,
 )
@@ -112,8 +112,8 @@ s2t = Speech2Text.from_pretrained(
     "espnet/owsm_ctc_v3.1_1B",
     device="cuda",
     generate_interctc_outputs=False,
-    lang_sym='<eng>',
-    task_sym='<asr>',
+    lang_sym="<eng>",
+    task_sym="<asr>",
 )
 
 # NOTE: OWSM-CTC is trained on 16kHz audio with a fixed 30s duration. Please ensure your input has the correct sample rate; otherwise resample it to 16k before feeding it to the model
@@ -134,19 +134,17 @@ import soundfile as sf
 import torch
 from espnet2.bin.s2t_inference import Speech2Text
 
-context_len_in_secs = 4   # left and right context when doing buffered inference
-batch_size = 32   # depends on the GPU memory
+context_len_in_secs = 4  # left and right context when doing buffered inference
+batch_size = 32  # depends on the GPU memory
 s2t = Speech2Text.from_pretrained(
     "espnet/owsm_ctc_v3.1_1B",
-    device='cuda' if torch.cuda.is_available() else 'cpu',
+    device="cuda" if torch.cuda.is_available() else "cpu",
     generate_interctc_outputs=False,
-    lang_sym='<eng>',
-    task_sym='<asr>',
+    lang_sym="<eng>",
+    task_sym="<asr>",
 )
 
-speech, rate = sf.read(
-    "xxx.wav"
-)
+speech, rate = sf.read("xxx.wav")
 
 segments = s2t.decode_long(
     speech,
@@ -167,24 +165,24 @@ from espnet_model_zoo.downloader import ModelDownloader
 
 # Download model first
 d = ModelDownloader()
-downloaded = d.download_and_unpack("espnet/owsm_ctc_v3.2_ft_1B")   # "espnet/owsm_ctc_v3.1_1B"
+downloaded = d.download_and_unpack(
+    "espnet/owsm_ctc_v3.2_ft_1B"
+)  # "espnet/owsm_ctc_v3.1_1B"
 
 aligner = CTCSegmentation(
     **downloaded,
     fs=16000,
     ngpu=1,
-    batch_size=32,    # batched parallel decoding; reduce it if your GPU memory is smaller
+    batch_size=32,  # batched parallel decoding; reduce it if your GPU memory is smaller
     kaldi_style_text=True,
-    time_stamps="auto",     # "auto" can be more accurate than "fixed" when converting token index to timestamp
+    time_stamps="auto",  # "auto" can be more accurate than "fixed" when converting token index to timestamp
     lang_sym="<eng>",
     task_sym="<asr>",
     context_len_in_secs=2,  # left and right context in buffered decoding
 )
 
-speech, rate = sf.read(
-    "./test_utils/ctc_align_test.wav"
-)
-print(f"speech duration: {len(speech) / rate : .2f} seconds")
+speech, rate = sf.read("./test_utils/ctc_align_test.wav")
+print(f"speech duration: {len(speech) / rate: .2f} seconds")
 text = """
 utt1 THE SALE OF THE HOTELS
 utt2 IS PART OF HOLIDAY'S STRATEGY

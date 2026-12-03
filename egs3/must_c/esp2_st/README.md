@@ -187,6 +187,6 @@ if not builder.is_built(recipe_dir=".", cache=cache):
 # Lengths are post-filter: the cache holds the corpus as released (229,703
 # train segments) and the Dataset drops the ones st.sh stage 4 would.
 train = Dataset(split="train", recipe_dir=".", cache=cache, tgt_lang="de")  # 220,466
-test = Dataset(split="test", recipe_dir=".", cache=cache, tgt_lang="de")    # 2,641,
-                                                            # aliased to tst-COMMON
+test = Dataset(split="test", recipe_dir=".", cache=cache, tgt_lang="de")  # 2,641,
+# aliased to tst-COMMON
 ```

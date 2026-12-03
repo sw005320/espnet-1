@@ -165,7 +165,7 @@ and the random seed is fixed by the epoch number, just like:
 ```python
 epoch_iter_factory = Task.build_epoch_iter_factory()
 for epoch in range(max_epoch):
-  iterator = epoch_iter_factory.build_iter(epoch)
+    iterator = epoch_iter_factory.build_iter(epoch)
 ```
 
 Therefore, the training can be resumed at the start of the epoch.
@@ -459,7 +459,7 @@ while optimizer's updating is invoked every the number of forwarding just like f
 # accum_grad is the number of pieces
 for i, batch in enumerate(iterator):
     loss = net(batch)
-    (loss / accum_grad).backward() # Gradients are accumulated
+    (loss / accum_grad).backward()  # Gradients are accumulated
     if i % accum_grad:
         optim.update()
         optim.zero_grads()

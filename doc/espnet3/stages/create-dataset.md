@@ -121,10 +121,10 @@ The builder will be called like this:
 
 ```python
 if not builder.is_source_prepared(recipe_dir=..., source_dir=...):
-  builder.prepare_source(recipe_dir=..., source_dir=...)
+    builder.prepare_source(recipe_dir=..., source_dir=...)
 
 if not builder.is_built(recipe_dir=..., source_dir=...):
-  builder.build(recipe_dir=..., source_dir=...)
+    builder.build(recipe_dir=..., source_dir=...)
 ```
 
 ## 4. `dataset/__init__.py`

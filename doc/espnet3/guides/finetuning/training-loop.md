@@ -79,7 +79,9 @@ from espnet3.components.trainers.trainer import ESPnet3LightningTrainer
 
 
 class MyTrainer(ESPnet3LightningTrainer):
-    def __init__(self, model=None, exp_dir=None, config=None, best_model_criterion=None):
+    def __init__(
+        self, model=None, exp_dir=None, config=None, best_model_criterion=None
+    ):
         super().__init__(
             model=model,
             exp_dir=exp_dir,

@@ -653,14 +653,17 @@ From the Python command line interface:
 ```python
 # load a model with character tokens
 from espnet_model_zoo.downloader import ModelDownloader
+
 d = ModelDownloader(cachedir="./modelcache")
 wsjmodel = d.download_and_unpack("kamo-naoyuki/wsj")
 # load the example file included in the ESPnet repository
 import soundfile
+
 speech, rate = soundfile.read("./test_utils/ctc_align_test.wav")
 # CTC segmentation
 from espnet2.bin.asr_align import CTCSegmentation
-aligner = CTCSegmentation( **wsjmodel , fs=rate )
+
+aligner = CTCSegmentation(**wsjmodel, fs=rate)
 text = """
 utt1 THE SALE OF THE HOTELS
 utt2 IS PART OF HOLIDAY'S STRATEGY
@@ -680,7 +683,7 @@ For this, set the `gratis_blank` option that allows skipping unrelated audio sec
 It's also possible to omit the utterance names at the beginning of each line by setting `kaldi_style_text` to False.
 
 ```python
-aligner.set_config( gratis_blank=True, kaldi_style_text=False )
+aligner.set_config(gratis_blank=True, kaldi_style_text=False)
 text = ["SALE OF THE HOTELS", "PROPERTY MANAGEMENT"]
 segments = aligner(speech, text)
 print(segments)

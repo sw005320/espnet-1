@@ -75,6 +75,7 @@ You can check the supported audio codecs of `soundfile` with the following comma
 
 ```python
 import soundfile
+
 print(soundfile.available_formats())
 ```
 

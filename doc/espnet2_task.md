@@ -149,18 +149,18 @@ See again the methods of `Task` class:
 
 ```python
 class NewTask(AbsTask):
-  @classmethod
-  def required_data_names(cls, inference: bool = False):
-      if not inference:
-          retval = ("input", "target")
-      else:
-          retval = ("input",)
-      return retval
+    @classmethod
+    def required_data_names(cls, inference: bool = False):
+        if not inference:
+            retval = ("input", "target")
+        else:
+            retval = ("input",)
+        return retval
 
-  @classmethod
-  def optional_data_names(cls, inference: bool = False):
-      retval = ("auxially_feature",)
-      return retval
+    @classmethod
+    def optional_data_names(cls, inference: bool = False):
+        retval = ("auxially_feature",)
+        return retval
 ```
 
 `required_data_names()` determines the mandatory data names and `optional_data_names()` gives optional data. It means that the other names are allowed to given by command line arguments.
@@ -192,9 +192,8 @@ python -m new_task \
 
 ```python
 class NewTask(AbsTask):
-  @classmethod
-  def build_collate_fn(cls, args: argparse.Namespace):
-    ...
+    @classmethod
+    def build_collate_fn(cls, args: argparse.Namespace): ...
 ```
 
 `collate_fn` is an argument of `torch.utils.data.DataLoader` and
@@ -224,9 +223,9 @@ Therefore, the type is a list of dict of tensor.
 
 ```python
 data = [
-  ("sample_id", {"speech": tensor, "text": tensor}),
-  ("sample_id2", {"speech": tensor, "text": tensor}),
-  ...
+    ("sample_id", {"speech": tensor, "text": tensor}),
+    ("sample_id2", {"speech": tensor, "text": tensor}),
+    ...,
 ]
 ```
 
@@ -235,7 +234,7 @@ so the collate_fn for `Task` must transform the data type to it.
 
 ```python
 for ids, batch in data_loader:
-  model(**batch)
+    model(**batch)
 ```
 
 We provide common collate_fn and this function can support many cases,
@@ -247,6 +246,8 @@ This collate_fn is aware of variable sequence features for seq2seq task:
     - The value of padding can be changed.
         ```python
         from espnet2.train.collate_fn import CommonCollateFn
+
+
         @classmethod
         def build_collate_fn(cls, args):
             # float_pad_value is used for float-tensor and int_pad_value is used for int-tensor

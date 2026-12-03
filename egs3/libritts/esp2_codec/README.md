@@ -115,6 +115,8 @@ The input is anything that carries audio (a path, a `(rate, samples)` pair, an a
 ```python
 from espnet3.publication.inference_model import InferenceModel
 
-model = InferenceModel.from_pretrained("espnet/libritts_esp2_codec_train_encodec_libritts")
+model = InferenceModel.from_pretrained(
+    "espnet/libritts_esp2_codec_train_encodec_libritts"
+)
 resynthesized = model("utt.wav")["wav"]
 ```

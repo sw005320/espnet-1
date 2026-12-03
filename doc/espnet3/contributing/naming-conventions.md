@@ -306,12 +306,10 @@ Before introducing a new name:
 Good:
 
 ```python
-def load_inference_config(path: Path) -> DictConfig:
-    ...
+def load_inference_config(path: Path) -> DictConfig: ...
 
 
-class InferenceProvider:
-    ...
+class InferenceProvider: ...
 ```
 
 Good:
@@ -326,12 +324,10 @@ stage_log_mapping = {
 Bad:
 
 ```python
-def config_loader(path: Path) -> DictConfig:
-    ...
+def config_loader(path: Path) -> DictConfig: ...
 
 
-class RunInference:
-    ...
+class RunInference: ...
 ```
 
 Bad:

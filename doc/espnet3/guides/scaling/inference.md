@@ -231,7 +231,7 @@ class MyTextRunner(InferenceRunner):
 
     @staticmethod
     def write_record(writers, result, state, **env):
-        writers["text"].write(f'{result["utt_id"]} {result["text"]}\n')
+        writers["text"].write(f"{result['utt_id']} {result['text']}\n")
 
     @staticmethod
     def close_writers(writers, state, **env):
@@ -243,7 +243,9 @@ class MyTextRunner(InferenceRunner):
         out_dir = self.output_dir
         out_dir.mkdir(parents=True, exist_ok=True)
         with (out_dir / "text.scp").open("w", encoding="utf-8") as out:
-            for shard_dir in sorted(shard_dirs, key=lambda p: int(p.name.split(".", 1)[1])):
+            for shard_dir in sorted(
+                shard_dirs, key=lambda p: int(p.name.split(".", 1)[1])
+            ):
                 path = shard_dir / "text.scp"
                 if path.exists():
                     out.write(path.read_text(encoding="utf-8"))

@@ -125,7 +125,6 @@ from espnet3.components.data.dataset import ShardedDataset
 
 
 class MyASRDataset(ShardedDataset):
-
     def __init__(
         self,
         data_dir: str,

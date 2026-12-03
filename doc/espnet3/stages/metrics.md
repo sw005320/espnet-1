@@ -175,11 +175,11 @@ class MyMetric(BaseMetric):
     inputs = (Field("ref", "text"), Field("hyp", "text"))
     outputs = (Field("WER", "number"),)
 
-    def update(self, *, ref, hyp):
-        ...  # add one batch (equal-length sequences) to the state
+    def update(
+        self, *, ref, hyp
+    ): ...  # add one batch (equal-length sequences) to the state
 
-    def compute(self):
-        ...  # return {"WER": ...} from the state alone
+    def compute(self): ...  # return {"WER": ...} from the state alone
 ```
 
 `BaseMetric` itself implements `__call__(data, test_name, output_dir)` — the

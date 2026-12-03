@@ -247,9 +247,7 @@ class MySystem(ASRSystem):
     def prepare_labels(self):
         config = self.stage_configs["prepare_labels"]
         if config.get("label_map") is None:
-            raise ValueError(
-                "prepare_labels stage requires training_config.label_map"
-            )
+            raise ValueError("prepare_labels stage requires training_config.label_map")
         print("Preparing labels")
         # Add your stage logic here.
 ```

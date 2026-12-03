@@ -964,16 +964,22 @@ Then, add new choice in the argument parser of [`espnet2/bin/tokenize_text.py`](
 
 ```python
 from espnet2.bin.tts_inference import Text2Speech
+
 # without vocoder
 tts = Text2Speech.from_pretrained(model_file="/path/to/model.pth")
 wav = tts("Hello, world")["wav"]
 
 # with local vocoder
-tts = Text2Speech.from_pretrained(model_file="/path/to/model.pth", vocoder_file="/path/to/vocoder.pkl")
+tts = Text2Speech.from_pretrained(
+    model_file="/path/to/model.pth", vocoder_file="/path/to/vocoder.pkl"
+)
 wav = tts("Hello, world")["wav"]
 
 # with pretrained vocoder (use ljseepch style melgan as an example)
-tts = Text2Speech.from_pretrained(model_file="/path/to/model.pth", vocoder_tag="parallel_wavegan/ljspeech_style_melgan.v1")
+tts = Text2Speech.from_pretrained(
+    model_file="/path/to/model.pth",
+    vocoder_tag="parallel_wavegan/ljspeech_style_melgan.v1",
+)
 wav = tts("Hello, world")["wav"]
 ```
 
@@ -1046,15 +1052,23 @@ tts = Text2Speech.from_pretrained(model_file="/path/to/model.pth")
 wav = tts("Hello, world")["wav"]
 
 # with local model and local vocoder
-tts = Text2Speech.from_pretrained(model_file="/path/to/model.pth", vocoder_file="/path/to/vocoder.pkl")
+tts = Text2Speech.from_pretrained(
+    model_file="/path/to/model.pth", vocoder_file="/path/to/vocoder.pkl"
+)
 wav = tts("Hello, world")["wav"]
 
 # with local model and pretrained vocoder (use ljseepch as an example)
-tts = Text2Speech.from_pretrained(model_file="/path/to/model.pth", vocoder_tag="parallel_wavegan/ljspeech_style_melgan.v1")
+tts = Text2Speech.from_pretrained(
+    model_file="/path/to/model.pth",
+    vocoder_tag="parallel_wavegan/ljspeech_style_melgan.v1",
+)
 wav = tts("Hello, world")["wav"]
 
 # with pretrained model and pretrained vocoder (use ljseepch as an example)
-tts = Text2Speech.from_pretrained(model_tag="kan-bayashi/ljspeech_conformer_fastspeech2", vocoder_tag="parallel_wavegan/ljspeech_style_melgan.v1")
+tts = Text2Speech.from_pretrained(
+    model_tag="kan-bayashi/ljspeech_conformer_fastspeech2",
+    vocoder_tag="parallel_wavegan/ljspeech_style_melgan.v1",
+)
 wav = tts("Hello, world")["wav"]
 ```
 
@@ -1072,7 +1086,11 @@ The trained vocoder can be used as follows:
 
   ```python
   from espnet2.bin.tts_inference import Text2Speech
-  tts = Text2Speech.from_pretrained(model_file="/path/to/model.pth", vocoder_file="/path/to/your_trained_vocoder_checkpoint.pkl")
+
+  tts = Text2Speech.from_pretrained(
+      model_file="/path/to/model.pth",
+      vocoder_file="/path/to/your_trained_vocoder_checkpoint.pkl",
+  )
   wav = tts("Hello, world")["wav"]
   ```
 

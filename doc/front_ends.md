@@ -94,8 +94,10 @@ Three files, and a Space is exactly that directory:
 
   ```python
   from espnet2.bin.demo import build_app
-  demo = build_app(s2t, device=DEVICE, model_tag=MODEL_TAG,
-                   wrap=spaces.GPU(duration=GPU_SECONDS))
+
+  demo = build_app(
+      s2t, device=DEVICE, model_tag=MODEL_TAG, wrap=spaces.GPU(duration=GPU_SECONDS)
+  )
   ```
 
   `espnet2.bin.demo` reads the menus, the window, the tasks and whether there

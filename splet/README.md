@@ -71,7 +71,7 @@ metrics:
 A metric is a pair of plain functions, which is VERSA's contract unchanged:
 
 ```python
-def wer_setup(**kwargs) -> Any: ...            # build whatever state it needs
+def wer_setup(**kwargs) -> Any: ...  # build whatever state it needs
 def wer_metric(state, pred, gt) -> dict: ...  # measure one item, flat dict out
 ```
 

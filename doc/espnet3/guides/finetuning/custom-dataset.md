@@ -156,8 +156,7 @@ def __getitem__(self, idx):
 
 ```python
 # model.py
-def forward(self, speech, text, speaker):
-    ...
+def forward(self, speech, text, speaker): ...
 ```
 
 In that example, the dataset return keys and the model input names line up
