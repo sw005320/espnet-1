@@ -690,6 +690,27 @@ def test_rawnet3_goes_in_at_its_rank_with_the_table_columns():
     assert "the table has no system column" in report.changes[0]
 
 
+def test_dry_run_reports_final_ranks_for_multiple_models(capsys):
+    second = "someone/faster"
+    store = make_prod_store(request(RAWNET3), request(second))
+    faster = rawnet3(text=rawnet3().metrics_text.replace("0.755", "0.700"))
+
+    process_requests(
+        "espnet/leaderboard_results",
+        dry_run=True,
+        subtask_map=PROD_MAP,
+        store=store,
+        fetch=FakeHub({RAWNET3: rawnet3(), second: faster}),
+        now=NOW,
+    )
+
+    rows = [line for line in capsys.readouterr().out.splitlines() if "add row" in line]
+    assert len(rows) == 2
+    assert RAWNET3 in rows[0] and "rank 8 of 11" in rows[0]
+    assert second in rows[1] and "rank 5 of 11" in rows[1]
+    assert store.writes == []
+
+
 def test_hand_reviewed_requests_are_not_touched_or_fetched():
     store = make_prod_store(HAND_REVIEWED)
     hub = FakeHub({})  # fetching anything would reject it as missing

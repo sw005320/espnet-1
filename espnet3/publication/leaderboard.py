@@ -657,6 +657,7 @@ def plan_updates(
     tables: Dict[str, Table] = {}
     changed: Dict[str, Table] = {}
     status: Dict[str, Dict[str, Any]] = {}
+    rank_reports: Dict[str, Dict[str, Tuple[int, int]]] = {}
 
     by_model: Dict[str, List[Mapping[str, Any]]] = {}
     for r in requests.rows:
@@ -733,8 +734,10 @@ def plan_updates(
             )
             line = f"{at}: {verb} row in {config} ({scores})"
             if verb != "keep" and config in rankings:
-                rank = [r.get("model_id") for r in changed[config].rows]
-                line += f", rank {rank.index(model_id) + 1} of {len(rank)}"
+                rank_reports.setdefault(config, {})[model_id] = (
+                    len(report.changes),
+                    len(line),
+                )
             if left_out:
                 line += f"; no column for {left_out}"
             if "system" not in tables[config].types:
@@ -742,6 +745,17 @@ def plan_updates(
             report.changes.append(line)
         _mark(status, model_id, files.sha, now, ok=True)
         report.changes.append(f"{at}: mark request reviewed")
+
+    for config, report_positions in rank_reports.items():
+        final_rows = changed[config].rows
+        for rank, row in enumerate(final_rows, start=1):
+            position = report_positions.get(row.get("model_id"))
+            if position is not None:
+                index, offset = position
+                line = report.changes[index]
+                report.changes[index] = (
+                    f"{line[:offset]}, rank {rank} of {len(final_rows)}{line[offset:]}"
+                )
     return changed, status
 
 
