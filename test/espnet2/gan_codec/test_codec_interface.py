@@ -3,9 +3,6 @@
 import argparse
 import io
 from contextlib import ExitStack
-from test.espnet2.gan_codec.test_funcodec import make_generator_args
-from test.espnet2.gan_codec.test_wavervq_codec import RecordingDiscriminator
-from test.espnet2.gan_codec.test_wavervq_generator import generator_args
 from unittest.mock import patch
 
 import pytest
@@ -19,6 +16,9 @@ from espnet2.gan_codec.funcodec.funcodec import FunCodec
 from espnet2.gan_codec.hificodec.hificodec import HiFiCodec
 from espnet2.gan_codec.soundstream.soundstream import SoundStream
 from espnet2.gan_codec.wavervq.wavervq_soundstream import WaveRVQSoundStream
+from test.espnet2.gan_codec.test_funcodec import make_generator_args
+from test.espnet2.gan_codec.test_wavervq_codec import RecordingDiscriminator
+from test.espnet2.gan_codec.test_wavervq_generator import generator_args
 
 DISCRIMINATORS = [
     "soundstream.soundstream.SoundStreamDiscriminator",

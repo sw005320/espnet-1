@@ -9,7 +9,6 @@ import unittest
 import warnings
 from contextlib import ExitStack
 from pathlib import Path
-from test.espnet2.gan_codec.test_wavervq_generator import generator_args
 from unittest.mock import patch
 
 import numpy as np
@@ -25,6 +24,7 @@ from espnet2.bin.gan_codec_inference import (
 from espnet2.gan_codec.espnet_model import ESPnetGANCodecModel
 from espnet2.gan_codec.wavervq.soundstream_generator import WaveRVQSoundStreamGenerator
 from espnet2.gan_codec.wavervq.wavervq_soundstream import WaveRVQSoundStream
+from test.espnet2.gan_codec.test_wavervq_generator import generator_args
 
 
 class TestWaveRVQAudioCoding(unittest.TestCase):

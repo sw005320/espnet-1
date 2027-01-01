@@ -6,7 +6,6 @@
 import copy
 import io
 import unittest
-from test.espnet2.gan_codec.test_wavervq_generator import generator_args
 from unittest.mock import patch
 
 import torch
@@ -16,6 +15,7 @@ from espnet2.gan_codec.espnet_model import ESPnetGANCodecModel
 from espnet2.gan_codec.shared.loss.loss_balancer import Balancer
 from espnet2.gan_codec.wavervq.wavervq_soundstream import WaveRVQSoundStream
 from espnet2.tasks.gan_codec import codec_choices
+from test.espnet2.gan_codec.test_wavervq_generator import generator_args
 
 
 class RecordingDiscriminator(nn.Module):
