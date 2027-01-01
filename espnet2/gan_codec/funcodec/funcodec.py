@@ -215,13 +215,7 @@ class FunCodec(AbsGANCodec):
         # (not used for the training)
         self.fs = sampling_rate
         self.num_streams = generator_params["quantizer_n_q"]
-        # Samples per code frame: STFT hop x downsampling in time. The ratios are
-        # (frequency, time).
-        self.frame_shift = functools.reduce(
-            lambda x, y: x * y[1],
-            generator_params["encdec_ratios"],
-            self.generator.hop_length,
-        )
+        self.frame_shift = self.generator.frame_shift
         self.code_size_per_stream = [
             generator_params["quantizer_bins"]
         ] * self.num_streams
@@ -566,7 +560,10 @@ class FunCodecGenerator(nn.Module):
         )
         self.target_bandwidths = quantizer_target_bandwidth
         self.sample_rate = sample_rate
-        self.frame_rate = math.ceil(sample_rate / np.prod(encdec_ratios))
+        # Samples per code frame: STFT hop x downsampling in time. The ratios are
+        # (frequency, time).
+        self.frame_shift = self.hop_length * math.prod(t for _, t in encdec_ratios)
+        self.frame_rate = math.ceil(sample_rate / self.frame_shift)
 
         # Initialize decoder
         self.decoder = SEANetDecoder2d(
@@ -727,12 +724,15 @@ class FunCodecGenerator(nn.Module):
         bw = self.target_bandwidths[random.randint(0, max_idx)]
 
         # Forward quantizer
-        quantized, _, _, commit_loss, quantization_loss = self.quantizer(
-            encoder_out, self.frame_rate, bw
-        )
-        # quantization_loss = self.l1_quantization_loss(
-        #     encoder_out, quantized.detach()
-        # ) + self.l2_quantization_loss(encoder_out, quantized.detach())
+        outputs = self.quantizer(encoder_out, self.frame_rate, bw)
+        quantized, commit_loss = outputs[0], outputs[3]
+        if self.quantizer.quantizer_dropout:
+            quantization_loss = outputs[4]
+        else:
+            # The quantizer returns this loss only with quantizer_dropout
+            quantization_loss = self.l1_quantization_loss(
+                encoder_out, quantized.detach()
+            ) + self.l2_quantization_loss(encoder_out, quantized.detach())
 
         # scale carries the input volume (audio_normalize) and, for
         # mag_oracle_phase, the input phase, both needed to rebuild the waveform.

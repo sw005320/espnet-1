@@ -237,3 +237,25 @@ def test_audio_coding(name):
         with torch.no_grad():
             expected = model.decode(encoded["codes"]).view(-1)
         torch.testing.assert_close(codes_only(audio)["resyn_audio"], expected)
+
+
+def test_funcodec_bandwidth_uses_the_rate_of_code_frames():
+    # 120 Hz / (hop 4 x time ratio 2) = 15 frames/s, and 2 bits per code
+    codec = make_codec("funcodec_normalize_time")
+    assert codec.generator.frame_rate == 15
+    audio = torch.randn(1, 1, 128)
+    for num_streams in (1, 2):
+        codes = codec.encode(audio, target_bw=0.03 * num_streams + 0.001)
+        assert codes.size(0) == num_streams
+
+
+@pytest.mark.parametrize("dropout", [True, False])
+@pytest.mark.parametrize("name", ["dac", "funcodec_normalize_time"])
+def test_training_with_and_without_quantizer_dropout(name, dropout):
+    codec = make_codec(name, quantizer_dropout=dropout).train()
+    for forward_generator in (True, False):
+        output = codec(torch.randn(2, 128), forward_generator=forward_generator)
+        assert torch.isfinite(output["loss"])
+        output["loss"].backward()
+    grads = [p.grad for p in codec.generator.encoder.parameters()]
+    assert all(g is not None and torch.isfinite(g).all() for g in grads)

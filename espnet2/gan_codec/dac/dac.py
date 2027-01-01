@@ -547,9 +547,15 @@ class DACGenerator(nn.Module):
         bw = self.target_bandwidths[random.randint(0, max_idx)]
 
         # Forward quantizer
-        quantized, _, _, commit_loss, quantization_loss = self.quantizer(
-            encoder_out, self.frame_rate, bw
-        )
+        outputs = self.quantizer(encoder_out, self.frame_rate, bw)
+        quantized, commit_loss = outputs[0], outputs[3]
+        if self.quantizer.quantizer_dropout:
+            quantization_loss = outputs[4]
+        else:
+            # The quantizer returns this loss only with quantizer_dropout
+            quantization_loss = self.l1_quantization_loss(
+                encoder_out, quantized.detach()
+            ) + self.l2_quantization_loss(encoder_out, quantized.detach())
 
         resyn_audio = self.decoder(quantized)
 
