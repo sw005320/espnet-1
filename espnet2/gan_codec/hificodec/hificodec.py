@@ -190,7 +190,8 @@ class HiFiCodec(AbsGANCodec):
         # store sampling rate for saving wav file
         # (not used for the training)
         self.fs = sampling_rate
-        self.num_streams = generator_params["quantizer_n_q"]
+        # Two groups of quantizer_n_q quantizers
+        self.num_streams = 2 * generator_params["quantizer_n_q"]
         self.frame_shift = functools.reduce(
             lambda x, y: x * y, generator_params["upsample_rates"]
         )
@@ -436,59 +437,13 @@ class HiFiCodec(AbsGANCodec):
             "optim_idx": 1,  # needed for trainer
         }
 
-    def inference(
-        self,
-        x: torch.Tensor,
-        **kwargs,
-    ) -> Dict[str, torch.Tensor]:
-        """Run inference.
+    def _encode(self, x: torch.Tensor, target_bw: Optional[float] = None):
+        # The encoder drops samples that do not fill a frame.
+        x = F.pad(x, (0, -x.size(-1) % self.frame_shift))
+        return self.generator.encode(x, target_bw=target_bw), {}
 
-        Args:
-            x (Tensor): Input audio (T_wav,).
-
-        Returns:
-            Dict[str, Tensor]:
-                * wav (Tensor): Generated waveform tensor (T_wav,).
-                * codec (Tensor): Generated neural codec (T_code, N_stream).
-
-        """
-        codec = self.generator.encode(x)
-        wav = self.generator.decode(codec)
-
-        return {"wav": wav, "codec": codec}
-
-    def encode(
-        self,
-        x: torch.Tensor,
-        **kwargs,
-    ) -> torch.Tensor:
-        """Run encoding.
-
-        Args:
-            x (Tensor): Input audio (T_wav,).
-
-        Returns:
-            Tensor: Generated codes (T_code, N_stream).
-
-        """
-        # print(x.shape)
-        return self.generator.encode(x)
-
-    def decode(
-        self,
-        x: torch.Tensor,
-        **kwargs,
-    ) -> torch.Tensor:
-        """Run encoding.
-
-        Args:
-            x (Tensor): Input codes (T_code, N_stream).
-
-        Returns:
-            Tensor: Generated waveform (T_wav,).
-
-        """
-        return self.generator.decode(x)
+    def _decode(self, codes: torch.Tensor, side_info: Dict[str, Any]):
+        return self.generator.decode(codes)
 
 
 class HiFiCodecGenerator(nn.Module):

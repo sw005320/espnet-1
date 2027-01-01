@@ -45,6 +45,7 @@ codec_conf:
         quantizer_dropout: true
         codec_domain: ['mag_angle', 'mag_angle']
         audio_normalize: true
+        default_level: 0.05  # output RMS (-26 dBFS) when only the codes are given
 
     # discriminator related
     discriminator_params:

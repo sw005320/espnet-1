@@ -3,7 +3,7 @@
 
 """GAN-based neural codec ESPnet model."""
 
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
 import torch
 from typeguard import typechecked
@@ -67,15 +67,18 @@ class ESPnetGANCodecModel(AbsGANESPnetModel):
 
         return self.codec(**batch)
 
-    def encode(self, audio: torch.Tensor, **kwargs):
+    def encode(self, audio: torch.Tensor, return_side_info: bool = False, **kwargs):
         """Codec Encoding Process.
 
         Args:
             audio (Tensor): Audio waveform tensor
                 (B, 1, T_wav) or (B, T_wav) or (T_wav)
+            return_side_info (bool): Also return what the decoder can use
+                besides the codes. See AbsGANCodec.encode.
 
         Returns:
             Tensor: Generated codecs (N_stream, B, T)
+            Dict[str, Any]: Side information, only with return_side_info
         """
 
         # convert to [B, n_channle=1, n_sample] anyway
@@ -84,9 +87,7 @@ class ESPnetGANCodecModel(AbsGANESPnetModel):
         elif audio.dim() == 2:
             audio = audio.unsqueeze(1)
 
-        batch = dict(x=audio)
-        batch.update(kwargs)
-        return self.codec.encode(**batch)
+        return self.codec.encode(audio, return_side_info=return_side_info, **kwargs)
 
     def encode_continuous(self, audio):
         """Codec Encoding Process without quantization.
@@ -116,17 +117,18 @@ class ESPnetGANCodecModel(AbsGANESPnetModel):
     def decode(
         self,
         codes: torch.Tensor,
-        **kwargs,
+        side_info: Optional[Dict[str, Any]] = None,
     ):
         """Codec Decoding Process.
 
         Args:
             codes (Tensor): codec tokens [N_stream, B, T]
+            side_info (Optional[Dict[str, Any]]): Side information from encode
 
         Returns:
             Tensor: Generated waveform (B, 1, n_sample)
         """
-        return self.codec.decode(codes, **kwargs)
+        return self.codec.decode(codes, side_info)
 
     def decode_continuous(
         self,
@@ -164,11 +166,3 @@ class ESPnetGANCodecModel(AbsGANESPnetModel):
         """
 
         return {}
-
-    def reconstruct(self, audio: torch.Tensor, **kwargs):
-        """Reconstruct audio with its original sample length."""
-        if audio.dim() == 1:
-            audio = audio.view(1, 1, -1)
-        elif audio.dim() == 2:
-            audio = audio.unsqueeze(1)
-        return self.codec.reconstruct(audio, **kwargs)

@@ -3,7 +3,7 @@
 
 """SoundStream codec with iterative waveform-residual quantization."""
 
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
 import torch
 from typeguard import typechecked
@@ -347,39 +347,21 @@ class WaveRVQSoundStream(AbsGANCodec):
         loss, stats, weight = force_gatherable((loss, stats, batch_size), loss.device)
         return {"loss": loss, "stats": stats, "weight": weight, "optim_idx": 1}
 
-    def inference(self, x: torch.Tensor, **kwargs) -> Dict[str, torch.Tensor]:
-        """Return iteration-major codes and a waveform trimmed to input length.
+    def _encode(
+        self,
+        x: torch.Tensor,
+        target_bw: Optional[float] = None,
+        target_iter: Optional[int] = None,
+    ):
+        """Encode audio. target_bw is the bandwidth of each iteration.
 
-        Input audio has shape (batch, channels, samples). Keyword arguments
-        target_bw and target_iter select per-iteration bandwidth and iterations.
+        The codes do not show how many iterations they hold, so side_info has it
+        as target_iter.
         """
-        codec = self.encode(x, **kwargs)
-        wav = self.decode(codec, target_iter=kwargs.get("target_iter"))
-        wav = wav[..., : x.size(-1)]
-        return {"wav": wav, "codec": codec}
+        codes = self.generator.encode(x, target_bw=target_bw, target_iter=target_iter)
+        if target_iter is None:
+            target_iter = self.generator.n_iter
+        return codes, {"target_iter": int(target_iter)}
 
-    def encode(self, x: torch.Tensor, **kwargs) -> torch.Tensor:
-        """Encode audio into (streams, batch, frames) integer codes.
-
-        target_bw is applied to each iteration. Save target_iter with the
-        codes and pass it again to decode when selecting fewer iterations.
-        """
-        return self.generator.encode(
-            x, target_bw=kwargs.get("target_bw"), target_iter=kwargs.get("target_iter")
-        )
-
-    def decode(self, x: torch.Tensor, **kwargs) -> torch.Tensor:
-        """Decode (streams, batch, frames) codes, including frame padding.
-
-        Pass the encoding's target_iter; None assumes all configured iterations.
-        """
-        return self.generator.decode(x, target_iter=kwargs.get("target_iter"))
-
-    def reconstruct(self, x: torch.Tensor, **kwargs) -> torch.Tensor:
-        """Reconstruct audio at its original length using the shared encode path.
-
-        target_bw selects bandwidth per iteration; target_iter selects iterations.
-        """
-        target_bw = kwargs.get("target_bw", None)
-        target_iter = kwargs.get("target_iter", None)
-        return self.generator.reconstruct(x, target_bw, target_iter)
+    def _decode(self, codes: torch.Tensor, side_info: Dict[str, Any]):
+        return self.generator.decode(codes, target_iter=side_info.get("target_iter"))

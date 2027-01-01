@@ -80,11 +80,10 @@ class TestWaveRVQGenerator(unittest.TestCase):
                         stream.seek(0)
                         saved = torch.load(stream, weights_only=True)
                         decoded = model.decode(saved, target_iter=target_iter)
-                        rebuilt = model.reconstruct(
-                            audio, target_bw=bandwidth, target_iter=target_iter
+                        self.assertEqual(tuple(decoded.shape), (1, 1, 36))
+                        torch.testing.assert_close(
+                            decoded, model.decode(codes, target_iter=target_iter)
                         )
-                        self.assertEqual(tuple(rebuilt.shape), tuple(audio.shape))
-                        torch.testing.assert_close(decoded[..., :33], rebuilt)
 
     def test_target_iter_is_only_a_runtime_argument(self):
         with self.assertRaisesRegex(TypeError, "target_iter"):
@@ -94,21 +93,22 @@ class TestWaveRVQGenerator(unittest.TestCase):
     def test_defaults_are_not_changed_by_partial_inference(self):
         model = self.make_generator(True).eval()
         audio = torch.randn(1, 1, 33)
-        expected = model.reconstruct(audio)
-        model.reconstruct(audio, target_bw=0.2, target_iter=1)
-        torch.testing.assert_close(model.reconstruct(audio), expected)
+        expected = model.encode(audio)
+        model.decode(model.encode(audio, target_bw=0.2, target_iter=1), target_iter=1)
+        torch.testing.assert_close(model.encode(audio), expected)
         self.assertEqual(model.n_iter, 3)
         self.assertEqual(model.target_bandwidths, [-1])
 
     @torch.no_grad()
-    def test_reconstruction_matches_training_generator_at_full_bandwidth(self):
+    def test_encode_and_decode_match_training_generator_at_full_bandwidth(self):
         for shared in (False, True):
             with self.subTest(shared=shared):
                 model = self.make_generator(shared).eval()
                 audio = torch.randn(1, 1, 33)
                 expected = model(F.pad(audio, (0, 3)))[0][..., :33]
                 torch.testing.assert_close(model(audio)[0], expected)
-                torch.testing.assert_close(model.reconstruct(audio), expected)
+                decoded = model.decode(model.encode(audio))[..., :33]
+                torch.testing.assert_close(decoded, expected)
 
     def test_training_backward_with_shared_and_separate_networks(self):
         for shared in (False, True):

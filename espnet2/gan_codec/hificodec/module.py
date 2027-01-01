@@ -260,9 +260,10 @@ class GroupResidualVectorQuantization(nn.Module):
         """HiFICodec codec encoding.
 
         Args:
-            x (torch.Tensor): Input tensor of shape (B, 1, T).
+            xin (torch.Tensor): Encoder output (B, 512, F).
         Returns:
-            torch.Tensor: neural codecs in shape ().
+            torch.Tensor: neural codecs in shape (N_stream, B, F). The first half
+                of the streams is group 0, and the second half is group 1.
         """
 
         x = xin
@@ -276,7 +277,7 @@ class GroupResidualVectorQuantization(nn.Module):
 
         codes0 = self.quantizer0.encode(x0, frame_rate, bw)
         codes1 = self.quantizer1.encode(x1, frame_rate, bw)
-        code = torch.cat([codes0, codes1], dim=1)
+        code = torch.cat([codes0, codes1], dim=0)
 
         return code
 
@@ -284,12 +285,12 @@ class GroupResidualVectorQuantization(nn.Module):
         """HiFICodec codec decoding.
 
         Args:
-            codes (torch.Tensor): neural codecs in shape ().
+            code (torch.Tensor): neural codecs in shape (N_stream, B, F).
         Returns:
-            torch.Tensor: resynthesized audio.
+            torch.Tensor: Input of the decoder (B, 512, F).
         """
 
-        code0, code1 = torch.split(code, 2 // 2, dim=1)
+        code0, code1 = torch.chunk(code, 2, dim=0)
 
         quantized0 = self.quantizer0.decode(code0)
         quantized1 = self.quantizer1.decode(code1)

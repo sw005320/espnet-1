@@ -9,6 +9,7 @@ import unittest
 import warnings
 from contextlib import ExitStack
 from pathlib import Path
+from test.espnet2.gan_codec.test_wavervq_generator import generator_args
 from unittest.mock import patch
 
 import numpy as np
@@ -24,7 +25,6 @@ from espnet2.bin.gan_codec_inference import (
 from espnet2.gan_codec.espnet_model import ESPnetGANCodecModel
 from espnet2.gan_codec.wavervq.soundstream_generator import WaveRVQSoundStreamGenerator
 from espnet2.gan_codec.wavervq.wavervq_soundstream import WaveRVQSoundStream
-from test.espnet2.gan_codec.test_wavervq_generator import generator_args
 
 
 class TestWaveRVQAudioCoding(unittest.TestCase):
@@ -68,11 +68,14 @@ class TestWaveRVQAudioCoding(unittest.TestCase):
     def test_default_inference_decodes_selected_iterations(self):
         coding = AudioCoding(target_bandwidth=self.bandwidth, target_iter=2)
         output = coding(self.audio.numpy())
-        reconstructed = coding(self.audio, reconstruct_only=True)["resyn_audio"]
         self.assertEqual(output["codes"].shape, (4, 1, 9))
-        self.assertEqual(output["resyn_audio"].shape, (36,))
-        self.assertEqual(reconstructed.shape, (33,))
-        torch.testing.assert_close(output["resyn_audio"][:33], reconstructed)
+        self.assertEqual(output["side_info"], {"length": 33, "target_iter": 2})
+        self.assertEqual(output["resyn_audio"].shape, (33,))
+        codes_only = AudioCoding(
+            target_bandwidth=self.bandwidth, target_iter=2, use_side_info=False
+        )(self.audio)["resyn_audio"]
+        self.assertEqual(codes_only.shape, (36,))
+        torch.testing.assert_close(codes_only[:33], output["resyn_audio"])
 
     def test_cli_target_iteration_is_an_integer(self):
         parser = get_parser()
@@ -118,38 +121,24 @@ class TestWaveRVQAudioCoding(unittest.TestCase):
                             sum(forward.call_count for forward in forwards),
                             iterations - 1,
                         )
-                        reference_codes, reference_waveform = generator._encode(
-                            audio, None, iterations, return_waveform=True
-                        )
-                        self.assertEqual(
-                            sum(forward.call_count for forward in forwards),
-                            2 * iterations - 1,
-                        )
-                        torch.testing.assert_close(codes, reference_codes)
-                        torch.testing.assert_close(
-                            generator.decode(codes, target_iter=iterations),
-                            reference_waveform,
-                        )
-                        torch.testing.assert_close(
-                            generator.reconstruct(audio, target_iter=iterations),
-                            reference_waveform[..., : audio.size(-1)],
-                        )
+                        self.assertEqual(codes.size(0), 3 * iterations)
 
     def test_output_modes_do_not_include_unrequested_values(self):
         coding = AudioCoding(target_iter=2)
-        self.assertEqual(set(coding(self.audio, encode_only=True)), {"codes"})
         self.assertEqual(
-            set(coding(self.audio, reconstruct_only=True)), {"resyn_audio"}
+            set(coding(self.audio, encode_only=True)), {"codes", "side_info"}
         )
+        self.assertEqual(set(coding(self.audio)), {"codes", "side_info", "resyn_audio"})
 
     def test_decode_override_converts_numpy_without_mutating_configuration(self):
         coding = AudioCoding(target_bandwidth=self.bandwidth, target_iter=3)
         config = {"target_iter": 1}
-        codes = coding(self.audio, encode_only=True, decode_conf=config)["codes"]
+        encoded = coding(self.audio, encode_only=True, decode_conf=config)
+        codes = encoded["codes"]
         self.assertEqual(codes.shape, (2, 1, 9))
-        decoded = coding.decode(codes.numpy(), decode_conf=config)["resyn_audio"]
-        expected = coding(self.audio, reconstruct_only=True, decode_conf=config)
-        torch.testing.assert_close(decoded.view(-1)[:33], expected["resyn_audio"])
+        decoded = coding.decode(codes.numpy(), encoded["side_info"])["resyn_audio"]
+        expected = coding(self.audio, decode_conf=config)
+        torch.testing.assert_close(decoded.view(-1), expected["resyn_audio"])
         self.assertEqual(coding.decode_conf["target_iter"], 3)
 
     def test_decode_warns_when_target_iter_may_be_missing(self):
@@ -163,7 +152,7 @@ class TestWaveRVQAudioCoding(unittest.TestCase):
         with warnings.catch_warnings():
             warnings.simplefilter("error", UserWarning)
             coding.decode(codes)
-            coding.decode(partial, decode_conf={"target_iter": 1})
+            coding.decode(partial, {"target_iter": 1})
             # Lower bandwidth in one call: the iteration count is known.
             AudioCoding(target_bandwidth=self.bandwidth)(self.audio)
 
@@ -195,7 +184,6 @@ class TestWaveRVQAudioCoding(unittest.TestCase):
                 target_bandwidth=self.bandwidth,
                 target_iter=2,
                 encode_only=False,
-                reconstruct_only=False,
                 always_fix_seed=False,
                 allow_variable_data_keys=False,
             )
@@ -205,8 +193,13 @@ class TestWaveRVQAudioCoding(unittest.TestCase):
             decoded = AudioCoding(target_iter=2).decode(codes)["resyn_audio"]
             self.assertEqual(decoded.size(-1), 36)
             with torch.no_grad():
-                expected = self.model.reconstruct(
-                    self.audio, target_bw=self.bandwidth, target_iter=2
+                expected = self.model.decode(
+                    *self.model.encode(
+                        self.audio,
+                        return_side_info=True,
+                        target_bw=self.bandwidth,
+                        target_iter=2,
+                    )
                 )
             torch.testing.assert_close(decoded[..., :33], expected)
 

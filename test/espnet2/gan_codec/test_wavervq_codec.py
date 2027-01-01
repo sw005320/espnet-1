@@ -6,6 +6,7 @@
 import copy
 import io
 import unittest
+from test.espnet2.gan_codec.test_wavervq_generator import generator_args
 from unittest.mock import patch
 
 import torch
@@ -15,7 +16,6 @@ from espnet2.gan_codec.espnet_model import ESPnetGANCodecModel
 from espnet2.gan_codec.shared.loss.loss_balancer import Balancer
 from espnet2.gan_codec.wavervq.wavervq_soundstream import WaveRVQSoundStream
 from espnet2.tasks.gan_codec import codec_choices
-from test.espnet2.gan_codec.test_wavervq_generator import generator_args
 
 
 class RecordingDiscriminator(nn.Module):
@@ -184,15 +184,14 @@ class TestWaveRVQCodec(unittest.TestCase):
                     torch.load(stream, weights_only=True), strict=True
                 )
                 audio = torch.randn(33)
-                codes = restored.encode(audio, target_iter=2)
-                decoded = restored.decode(codes, target_iter=2)
-                rebuilt = restored.reconstruct(audio, target_iter=2)
+                codes, side_info = restored.encode(
+                    audio, return_side_info=True, target_iter=2
+                )
+                self.assertEqual(side_info, {"length": 33, "target_iter": 2})
+                rebuilt = restored.decode(codes, side_info)
                 self.assertEqual(tuple(codes.shape), (6, 1, 9))
                 self.assertEqual(tuple(rebuilt.shape), (1, 1, 33))
-                torch.testing.assert_close(decoded[..., :33], rebuilt)
-                torch.testing.assert_close(
-                    model.reconstruct(audio, target_iter=2), rebuilt
-                )
+                torch.testing.assert_close(model.decode(codes, side_info), rebuilt)
                 self.assertEqual(model.meta_info()["num_streams"], 9)
 
     def test_enhancement_is_rejected_at_construction(self):

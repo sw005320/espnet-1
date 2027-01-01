@@ -409,59 +409,11 @@ class DAC(AbsGANCodec):
             "optim_idx": 1,  # needed for trainer
         }
 
-    def inference(
-        self,
-        x: torch.Tensor,
-        **kwargs,
-    ) -> Dict[str, torch.Tensor]:
-        """Run inference.
+    def _encode(self, x: torch.Tensor, target_bw: Optional[float] = None):
+        return self.generator.encode(x, target_bw=target_bw), {}
 
-        Args:
-            x (Tensor): Input audio (T_wav,).
-
-        Returns:
-            Dict[str, Tensor]:
-                * wav (Tensor): Generated waveform tensor (T_wav,).
-                * codec (Tensor): Generated neural codec (T_code, N_stream).
-
-        """
-        codec = self.generator.encode(x, **kwargs)
-        wav = self.generator.decode(codec)
-
-        return {"wav": wav, "codec": codec}
-
-    def encode(
-        self,
-        x: torch.Tensor,
-        **kwargs,
-    ) -> torch.Tensor:
-        """Run encoding.
-
-        Args:
-            x (Tensor): Input audio (T_wav,).
-
-        Returns:
-            Tensor: Generated codes (T_code, N_stream).
-
-        """
-        target_bw = kwargs.get("target_bw", None)
-        return self.generator.encode(x, target_bw=target_bw)
-
-    def decode(
-        self,
-        x: torch.Tensor,
-        **kwargs,
-    ) -> torch.Tensor:
-        """Run encoding.
-
-        Args:
-            x (Tensor): Input codes (T_code, N_stream).
-
-        Returns:
-            Tensor: Generated waveform (T_wav,).
-
-        """
-        return self.generator.decode(x)
+    def _decode(self, codes: torch.Tensor, side_info: Dict[str, Any]):
+        return self.generator.decode(codes)
 
 
 class DACGenerator(nn.Module):
