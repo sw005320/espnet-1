@@ -15,6 +15,7 @@ from omegaconf import DictConfig, OmegaConf
 
 from espnet2.samplers.build_batch_sampler import (
     CATEGORY_BATCH_TYPES,
+    LENGTH_BASED_BATCH_TYPES,
     build_batch_sampler,
     build_category_batch_sampler,
 )
@@ -488,6 +489,16 @@ class DataLoaderBuilder:
                 "batches.lengths_from_dataset takes the lengths from the "
                 "dataset, so batches.shape_files must be empty; set "
                 "`shape_files: []` to override the TEMPLATE default."
+            )
+        if (
+            factory_config.get("shuffle_within_batch")
+            and sampler_config.get("type") in LENGTH_BASED_BATCH_TYPES
+        ):
+            raise ValueError(
+                f"dataloader.{mode}.iter_factory.shuffle_within_batch=True cannot be "
+                f"used with batches.type='{sampler_config['type']}': a large batch "
+                "built for short samples would receive long samples and need far "
+                "more memory. Use type 'unsorted' or 'sorted'."
             )
         if batch_distribution == "global" and torch.distributed.is_initialized():
             # Match ESPnet2: every shared batch must be splittable across ranks.

@@ -252,6 +252,12 @@ There are 8 types:
 
 Note that **--batch_size is ignored if --batch_type=length or --batch_type=numel**.
 
+`--shuffle_within_batch true` mixes the samples of all training batches in every epoch
+and keeps the number of samples in each batch. Use it with `unsorted` or `sorted`.
+It raises an error with the variable batch-size types, because a large batch built for
+short samples would receive long samples and need far more memory.
+Validation batches are not mixed.
+
 ### `--batch_type unsorted`
 
 This mode has nothing special feature and just creates constant-size mini-batches without any sorting by the length order.

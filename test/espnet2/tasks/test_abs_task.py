@@ -290,6 +290,67 @@ def _make_iter_factory_args(tmp_path, extra_args):
     )
 
 
+def _make_shuffle_within_batch_args(tmp_path, batch_type):
+    # Lengths 1 to 40: the samplers below build batches of very different sizes.
+    data_file = tmp_path / "lengths.txt"
+    data_file.write_text(
+        "".join(f"utt{i:02d} {i},1\n" for i in range(1, 41)), encoding="utf-8"
+    )
+    args = _make_iter_factory_args(
+        tmp_path,
+        [
+            "--shuffle_within_batch",
+            "true",
+            "--batch_type",
+            batch_type,
+            "--batch_bins",
+            "80",
+            "--fold_length",
+            "10",
+            "--num_workers",
+            "0",
+        ],
+    )
+    args.batch_size = 7
+    args.train_shape_file = args.valid_shape_file = [str(data_file)]
+    args.train_data_path_and_name_and_type = [(str(data_file), "x", "rand_float")]
+    args.valid_data_path_and_name_and_type = args.train_data_path_and_name_and_type
+    return args
+
+
+def _batches(args, mode, epoch=1):
+    factory = TestTask.build_iter_factory(
+        args, DistributedOption(distributed=False), mode=mode
+    )
+    built = [list(batch) for batch in factory.sampler.batches]
+    return built, [list(b) for b in factory.build_iter(epoch).batch_sampler]
+
+
+@pytest.mark.parametrize("batch_type", ["folded", "length", "numel"])
+def test_shuffle_within_batch_rejects_length_based_training(tmp_path, batch_type):
+    args = _make_shuffle_within_batch_args(tmp_path, batch_type)
+    with pytest.raises(ValueError, match=f"shuffle_within_batch.*'{batch_type}'"):
+        _batches(args, "train")
+
+
+@pytest.mark.parametrize("batch_type", ["unsorted", "sorted"])
+def test_shuffle_within_batch_mixes_constant_size_training(tmp_path, batch_type):
+    args = _make_shuffle_within_batch_args(tmp_path, batch_type)
+    built, delivered = _batches(args, "train")
+    assert sorted(sum(delivered, [])) == sorted(sum(built, []))
+    assert sorted(map(len, delivered)) == sorted(map(len, built))
+    assert {frozenset(b) for b in delivered} != {frozenset(b) for b in built}
+
+
+@pytest.mark.parametrize("batch_type", ["unsorted", "sorted", "folded", "numel"])
+def test_shuffle_within_batch_keeps_validation_batches(tmp_path, batch_type):
+    """Validation keeps the batches, and so the memory, the sampler planned."""
+    args = _make_shuffle_within_batch_args(tmp_path, batch_type)
+    built, delivered = _batches(args, "valid")
+    assert len(built) > 1
+    assert delivered == built
+
+
 def test_build_iter_factory_valid_sequence_inherits_category_batch_type(tmp_path):
     args = _make_iter_factory_args(
         tmp_path,

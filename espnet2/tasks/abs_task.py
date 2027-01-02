@@ -40,6 +40,7 @@ from espnet2.optimizers.sgd import SGD
 from espnet2.samplers.build_batch_sampler import (
     BATCH_TYPES,
     CATEGORY_BATCH_TYPES,
+    LENGTH_BASED_BATCH_TYPES,
     build_batch_sampler,
     build_category_batch_sampler,
 )
@@ -1025,8 +1026,10 @@ class AbsTask(ABC):
             "--shuffle_within_batch",
             type=str2bool,
             default=False,
-            help="Shuffles wholes batches in sample-wise. Required for"
-            "Classification tasks normally.",
+            help="Mix the samples of all training batches, keeping the number of "
+            "samples in each batch. Required for classification tasks normally. "
+            "Use it with batch_type=unsorted or sorted: batches whose size depends "
+            "on the sample lengths would exceed the memory they were built for.",
         )
         group.add_argument(
             "--sort_batch",
@@ -2117,6 +2120,18 @@ class AbsTask(ABC):
                 msg += ", or set --iterator_type category"
             raise ValueError(msg + ".")
 
+        if (
+            iter_options.train
+            and args.shuffle_within_batch
+            and iter_options.batch_type in LENGTH_BASED_BATCH_TYPES
+        ):
+            raise ValueError(
+                f"[{mode}] --shuffle_within_batch true cannot be used with "
+                f"batch_type='{iter_options.batch_type}': a large batch built for "
+                "short samples would receive long samples and need far more memory. "
+                "Please use --batch_type unsorted or sorted."
+            )
+
         utt2category_file = (
             Path(iter_options.data_path_and_name_and_type[0][0]).parent / "utt2category"
         )
@@ -2182,7 +2197,7 @@ class AbsTask(ABC):
             seed=args.seed,
             num_iters_per_epoch=iter_options.num_iters_per_epoch,
             shuffle=iter_options.train,
-            shuffle_within_batch=args.shuffle_within_batch,
+            shuffle_within_batch=args.shuffle_within_batch and iter_options.train,
             num_workers=args.num_workers,
             collate_fn=iter_options.collate_fn,
             pin_memory=args.ngpu > 0,
@@ -2340,7 +2355,7 @@ class AbsTask(ABC):
                 seed=args.seed,
                 num_iters_per_epoch=iter_options.num_iters_per_epoch,
                 shuffle=iter_options.train,
-                shuffle_within_batch=args.shuffle_within_batch,
+                shuffle_within_batch=args.shuffle_within_batch and iter_options.train,
                 num_workers=args.num_workers,
                 collate_fn=iter_options.collate_fn,
                 pin_memory=args.ngpu > 0,
@@ -2518,7 +2533,7 @@ class AbsTask(ABC):
             seed=args.seed,
             num_iters_per_epoch=iter_options.num_iters_per_epoch,
             shuffle=iter_options.train,
-            shuffle_within_batch=args.shuffle_within_batch,
+            shuffle_within_batch=args.shuffle_within_batch and iter_options.train,
             num_workers=args.num_workers,
             collate_fn=iter_options.collate_fn,
             pin_memory=args.ngpu > 0,

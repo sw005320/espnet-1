@@ -8,6 +8,7 @@ import pytest
 import torch
 from omegaconf import OmegaConf
 
+from espnet2.samplers.build_batch_sampler import LENGTH_BASED_BATCH_TYPES
 from espnet2.samplers.category_balanced_sampler import CategoryBalancedSampler
 from espnet3.components.data import dataloader as dataloader_module
 from espnet3.components.data.dataloader import DataLoaderBuilder
@@ -262,6 +263,16 @@ def test_global_rejects_batch_reshuffling():
     """Local reshuffling after splitting would change global batch membership."""
     with pytest.raises(RuntimeError, match="global.*shuffle_within_batch"):
         _builder(_config("global", shuffle_within_batch=True)).build("train")
+
+
+@pytest.mark.parametrize("mode", ["train", "valid"])
+@pytest.mark.parametrize("batch_type", LENGTH_BASED_BATCH_TYPES)
+def test_length_based_batches_reject_reshuffling(mode, batch_type):
+    """Mixing would put long samples into large batches built for short ones."""
+    config = _config(mode=mode, shuffle_within_batch=True)
+    config.dataloader[mode].iter_factory.batches = {"type": batch_type}
+    with pytest.raises(ValueError, match=f"shuffle_within_batch.*'{batch_type}'"):
+        _builder(config).build(mode)
 
 
 def test_global_requires_initialized_distributed_group(monkeypatch):

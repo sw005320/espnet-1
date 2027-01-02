@@ -122,6 +122,15 @@ CATEGORY_BATCH_TYPES = dict(
     "    utterance_id_b2 dataset1\n",
 )
 
+# The number of samples in these batches depends on the sample lengths.
+LENGTH_BASED_BATCH_TYPES = (
+    "folded",
+    "length",
+    "numel",
+    "catpow",
+    "catpow_balance_dataset",
+)
+
 
 @typechecked
 def build_batch_sampler(
