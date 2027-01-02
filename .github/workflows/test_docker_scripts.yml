@@ -1,0 +1,36 @@
+name: test docker scripts (fork only)
+on:
+  push:
+    branches: [test/docker-egs3]
+permissions:
+  contents: read
+jobs:
+  published-cpu:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: content
+            run: |
+              docker pull espnet/espnet:cpu-latest
+              docker image inspect -f '{{.Created}}' espnet/espnet:cpu-latest
+              docker run --rm espnet/espnet:cpu-latest bash -c 'ls /espnet; test ! -e /espnet/egs3 && test ! -e /espnet/espnet3'
+          - name: egs3
+            run: |
+              ./run.sh --docker-gpu -1 --is-egs3 --docker-egs mini_an4/esp2_asr --docker-extras asr \
+                --stages create_dataset train_tokenizer collect_stats train infer measure \
+                --training_config conf/training_asr_transformer.yaml \
+                --inference_config conf/inference.yaml --metrics_config conf/metrics.yaml
+              docker image inspect -f '{{.Created}}' espnet/espnet:cpu-latest 2>/dev/null || true
+          - name: egs2
+            run: ./run.sh --docker-gpu -1 --docker-egs mini_an4/asr1 --ngpu 0
+    defaults:
+      run:
+        shell: bash
+        working-directory: docker
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: ${{ matrix.run }}
